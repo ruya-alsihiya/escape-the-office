@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape the Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;800&family=Noto+Kufi+Arabic:wght@400;600;800&family=Permanent+Marker&display=swap">
+<style>
+/* VOICE occasion: a tense, playful after-hours escape room for colleagues at the annual meeting
+   IDEA the building's own emergency signage and lock hardware: white-on-green EXIT signs, steel door keypads
+   PICTURE each lock's object drawn large: note on a glass door, prescription, heart monitor, dark lab wall, elevator panel, safe
+   COLOUR night ground #0b1613 for the whole page, exit-sign green #12a35a, white, alarm red, paper and sticky-note yellow
+   TYPE Barlow Condensed 800 for signs and numbers + Barlow; Noto Kufi Arabic for Kurdish
+   LAYOUT one phone column: sticky bar (locks, timer, language), lock picture, story, keypad; organizer screen two columns on a projector */
+:root{color-scheme:dark;--bg:#0b1613;--bg2:#11211d;--line:#26443c;--ink:#eef6f2;--mute:#a3c2b8;--exit:#12a35a;--alarm:#ff5a4e;--paper:#f4efe2;--sticky:#ffd23f;--num:"Barlow Condensed","Noto Kufi Arabic","Arial Narrow",sans-serif;--f:"Barlow","Noto Kufi Arabic",system-ui,sans-serif;--d:var(--num)}
+:root[dir=rtl]{--f:"Noto Kufi Arabic",Tahoma,sans-serif;--d:"Noto Kufi Arabic",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+:root[dir=rtl] body{line-height:1.85}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+h1,h2{font-family:var(--d);font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="run" viewBox="0 0 80 64"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 19 26 36"/><path d="M26 36 16 44 8 42"/><path d="M26 36 36 46 34 58"/><path d="M29 24 20 29 14 25"/><path d="M29 24 38 31 46 27"/><path d="M56 6h18v54H56" stroke-width="4"/></g><circle cx="35" cy="9" r="6" fill="currentColor"/></symbol>
+  <symbol id="key" viewBox="0 0 48 24"><circle cx="11" cy="12" r="9" fill="currentColor"/><circle cx="11" cy="12" r="3.5" fill="#0b1613"/><path d="M19 9.5h27v5h-4v6h-4.5v-6h-3.5v4.5h-4.5v-4.5H19z" fill="currentColor"/></symbol>
+</svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px max(16px,4vw);background:#081210f2;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font:800 17px/1 var(--num);margin-inline-end:auto;white-space:nowrap}
+.mini{width:38px;height:26px;flex:none;background:var(--exit);border:2px solid #e3e9e6;border-radius:3px;display:grid;place-items:center;color:#fff}
+.mini svg{width:26px;height:20px}
+.locks{display:flex;gap:4px}
+.locks i{width:11px;height:14px;border-radius:3px;border:2px solid #3b5d54}
+.locks i.on{background:var(--exit);border-color:var(--exit)}
+.locks i.cur{border-color:var(--ink)}
+.clock{font:800 25px/1 var(--num);min-width:62px;text-align:center;transition:color .3s}
+.clock.pen{color:var(--alarm)}
+.lang{border:1px solid var(--line);background:#0000;border-radius:999px;padding:4px 14px;min-height:40px;font-size:14px}
+.hostmode .bar{display:none}
+@media (max-width:420px){.brand .bn{display:none}}
+</style>
+<header class="bar" id="bar">
+  <div class="brand"><span class="mini" aria-hidden="true"><svg><use href="#run"/></svg></span><span class="bn">Ruya Alsihiya</span></div>
+  <div class="locks" id="locks"></div>
+  <div class="clock ltr" id="clock" hidden>00:00</div>
+  <button class="lang" id="langBtn" type="button">English</button>
+</header>
+
+<style>
+main{max-width:560px;margin:0 auto;padding:14px max(16px,4vw) 56px}
+main.wide{max-width:1240px}
+.scr{display:flex;flex-direction:column;gap:16px}
+.hall{display:block;width:100%;aspect-ratio:2/1;border-radius:14px;border:1px solid var(--line)}
+.sign{direction:ltr;display:flex;align-items:center;gap:12px;background:var(--exit);color:#fff;border:5px solid #e3e9e6;border-radius:6px;padding:10px 14px;box-shadow:0 0 0 1px #000,0 0 56px #12a35a44}
+.sign .sr{width:56px;height:44px;flex:none;color:#fff}
+.sign .st{flex:1;display:flex;flex-direction:column;text-align:start}
+.sign b{font:800 25px/1.15 var(--d)}
+.sign small{font:600 13px/1.35 var(--f);opacity:.92}
+.sign .sa{width:30px;height:30px;flex:none}
+.sign.big{padding:16px}
+.sign.big .sr{width:80px;height:62px}
+.sign.big b{font-size:clamp(28px,8vw,42px)}
+.over{margin:-52px 10px 0;position:relative}
+.lead{font-size:17px;margin:0}
+.rules{margin:0;padding-inline-start:20px;color:var(--mute);display:grid;gap:6px}
+.langs{display:flex;gap:8px}
+.lb{flex:1;min-height:50px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);font-weight:700;font-size:17px}
+.lb[data-l=ku]{font-family:"Noto Kufi Arabic",sans-serif}
+.lb[data-l=en]{font-family:Barlow,sans-serif}
+.lb.on{border-color:var(--exit);background:#0f3324}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card label{display:block;font-weight:700;margin-bottom:8px}
+.nrow{display:flex;gap:8px;flex-wrap:wrap}
+.nrow input{flex:1 1 180px}
+input{min-height:50px;border-radius:10px;border:2px solid #3b5d54;background:#06100d;padding:8px 12px;font-size:17px}
+input:focus{border-color:var(--exit)}
+.btn{min-height:50px;border-radius:10px;border:0;background:var(--exit);color:#fff;font-weight:800;padding:8px 20px;font-size:17px;box-shadow:0 3px 0 #0b5c33}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0b5c33}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:#0000;border:2px solid var(--line);box-shadow:none}
+.err{color:var(--alarm);margin:8px 0 0;min-height:1.4em;font-size:15px;font-weight:700}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;align-self:center;font-size:14px}
+.h{font-size:clamp(30px,8vw,40px)}
+</style>
+
+<style>
+.rhead{display:flex;flex-direction:column;gap:2px}
+.tag{color:#4fd48f;font-weight:700;font-size:14px}
+.rhead h1{font-size:clamp(30px,8vw,40px)}
+.inv{display:flex;gap:5px;justify-content:center}
+.inv span{display:flex;align-items:center;gap:3px;padding:3px 8px 3px 5px;border-radius:999px;background:#0a1714;border:1px solid var(--line);direction:ltr}
+.inv svg{width:26px;height:13px}
+.inv b{font:800 18px/1 "Barlow Condensed",sans-serif}
+.inv .no{opacity:.4}
+.scene{border-radius:14px;overflow:hidden;background:#0e1d19;border:1px solid var(--line)}
+.scene>svg{display:block;width:100%;height:auto}
+.story{margin:0;font-size:17px}
+.kp{display:flex;flex-direction:column;gap:6px}
+.slots{display:flex;justify-content:center;gap:8px}
+.slots i{width:46px;height:54px;border-radius:8px;background:#06100d;border:2px solid #2b4a42;display:grid;place-items:center;font:800 32px/1 var(--num);font-style:normal;color:#7dffb8}
+.slots.bad{animation:shake .4s}
+.slots.bad i{border-color:var(--alarm);color:var(--alarm)}
+.slots.ok i{border-color:var(--exit);background:#0d3a26}
+.msg{min-height:1.5em;margin:0;text-align:center;color:var(--alarm);font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:330px;margin:0 auto}
+.keys button{min-height:54px;border-radius:12px;border:1px solid #3a4a47;background:linear-gradient(#3d4846,#262e2d);box-shadow:0 3px 0 #0d1110,inset 0 1px 0 #ffffff22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1}
+.keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #0d1110}
+.keys b{font:800 27px/1 var(--num)}
+.keys small{font:700 11px/1 Barlow,sans-serif;color:#a9b8b4;letter-spacing:.08em;min-height:11px}
+.hint{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hbtn{background:#0000;border:1px dashed #5d7d74;color:var(--mute);border-radius:10px;padding:8px 16px;min-height:44px}
+.note{background:var(--sticky);color:#1d1d1d;padding:12px 16px;border-radius:3px;margin:0;transform:rotate(-1deg);box-shadow:0 6px 14px #0008;max-width:420px}
+.note[hidden],.hbtn[hidden]{display:none}
+</style>
+
+<style>
+.shelf{padding:20px 12px;background:repeating-linear-gradient(180deg,#0000 0 64px,#6d5034 64px 72px),repeating-linear-gradient(90deg,#e5383b30 0 18px,#0000 18px 24px,#3a86ff30 24px 40px,#0000 40px 46px,#ffc43d30 46px 58px,#0000 58px 66px),#152a25}
+.rx{background:var(--paper);color:#1c1c1c;border-radius:4px;padding:12px 16px 6px;max-width:360px;margin:0 auto;transform:rotate(-1.5deg);box-shadow:0 14px 28px #000a}
+.rxh{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #1c1c1c;padding-bottom:6px;margin-bottom:2px}
+.rxh b{font:italic 800 34px/1 Georgia,serif}
+.rxh span{font:600 13px/1.2 Barlow,sans-serif;color:#555}
+.eq{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #0000001a}
+.eq i{font:800 24px/1 var(--num);font-style:normal;color:#444}
+.eq b{font:800 29px/1 var(--num)}
+.eq.q b{color:#d62828}
+.sg{display:block;width:110px;height:28px;margin:4px 0 2px auto}
+.mon{margin:14px;background:#04100b;border:10px solid #2c3634;border-radius:16px;padding:8px 10px;box-shadow:0 12px 24px #0009,inset 0 0 24px #000}
+.monh,.monf{display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--num);color:#3dff8f;gap:8px}
+.hr{display:flex;align-items:center;gap:6px;color:#ff7a7f;font-size:24px}
+.hr svg{width:20px;height:18px}
+@keyframes hb{50%{transform:scale(1.4)}}
+#heart.beat{animation:hb .3s}
+#ecg{display:block;width:100%;height:170px;margin:6px 0;background-image:linear-gradient(#0f3326 1px,#0000 1px),linear-gradient(90deg,#0f3326 1px,#0000 1px);background-size:20px 20px}
+.snd{background:none;border:1px solid #1f5a3f;color:#3dff8f;border-radius:6px;padding:4px 10px;min-height:36px;font:inherit}
+.dark{position:relative;aspect-ratio:400/260;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.dark svg{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:#030807;-webkit-mask-image:radial-gradient(circle 66px at var(--x,-300px) var(--y,-300px),#0000 0,#0000 52%,#000 100%);mask-image:radial-gradient(circle 66px at var(--x,-300px) var(--y,-300px),#0000 0,#0000 52%,#000 100%)}
+.drag{position:absolute;inset:auto 0 14px;text-align:center;color:#7d9b92;font-size:15px;pointer-events:none;margin:0}
+.dark.lit .drag{display:none}
+.elev{margin:18px auto;width:min(250px,74%);background:linear-gradient(135deg,#e3e8e7,#9ea9a7 55%,#d3dad8);border-radius:14px;padding:16px 18px 18px;box-shadow:0 10px 24px #0009,inset 0 0 0 2px #fff6}
+.elev.bad{animation:shake .4s}
+.fd{background:#120606;border-radius:6px;height:48px;display:grid;place-items:center;margin-bottom:14px;box-shadow:inset 0 2px 6px #000}
+.fd span{font:800 34px/1 var(--num);color:#ff5a36;text-shadow:0 0 10px #ff5a3699}
+.ebs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;justify-items:center}
+.eb{width:min(68px,100%);aspect-ratio:1;border-radius:50%;border:3px solid #7d8987;background:radial-gradient(circle at 40% 35%,#fbfcfc,#b5bfbd);font:800 27px/1 var(--num);color:#33403d;box-shadow:0 3px 0 #5f6a68;transition:background .1s}
+.eb.on{background:radial-gradient(circle at 40% 35%,#fff8dc,#ffc43d);color:#4a3500;box-shadow:0 0 22px #ffc43d,0 3px 0 #a07a10;border-color:#ffe08a}
+.sp{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.sp i{width:12px;height:12px;border-radius:50%;background:#5f6a68}
+.sp i.on{background:var(--exit)}
+.srow{display:flex;flex-direction:column;align-items:center;gap:6px}
+.srow .msg{color:var(--mute)}
+.safe{margin:16px;background:linear-gradient(150deg,#56605e,#2b3231);border-radius:12px;padding:20px 14px 16px;border:2px solid #69736f;box-shadow:inset 0 0 0 7px #353d3c,0 12px 24px #0009;display:flex;flex-direction:column;align-items:center;gap:16px}
+.dial{width:96px;height:96px;border-radius:50%;background:repeating-conic-gradient(#d6dcda 0 2deg,#3d4544 2deg 12deg);display:grid;place-items:center;box-shadow:0 4px 10px #000a}
+.dial i{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9aa4a2,#3e4746);border:3px solid #222}
+.holes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hole{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hole i{position:relative;width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 3px 6px #0009,0 0 0 3px #1d2322}
+.hole i::after{content:"";position:absolute;left:50%;top:10px;width:6px;height:18px;margin-left:-3px;border-radius:3px 3px 1px 1px;background:#111}
+.hole small{font:800 17px/1 var(--num);color:#e3e9e6}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:#020806ee;display:grid;place-items:center;padding:20px}
+.ov[hidden]{display:none}
+.ovc{max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.ovc p{margin:0}
+.okt{color:#4fd48f;font:800 30px/1.1 var(--d)}
+.bigkey{width:180px;height:90px;animation:pop .6s}
+.kd{font:800 68px/1 var(--num)}
+.cd{font:800 min(40vw,320px)/1 var(--num);color:#fff;animation:pop .5s}
+.win h1{color:#4fd48f}
+.ticket{background:var(--paper);color:#1b1b1b;border-radius:12px;padding:4px 18px;display:grid}
+.ticket div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed #0003}
+.ticket div:last-child{border:0}
+.ticket small{font-size:14px;color:#555}
+.ticket b{font:800 23px/1.15 var(--num);text-align:end}
+.ticket .big{font-size:42px}
+.ticket .code{font-size:36px;letter-spacing:.06em;color:#0b7a42}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.confetti i{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;animation:fall 3.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(560deg)}}
+</style>
+
+<style>
+.host{display:flex;flex-direction:column;gap:18px}
+.htop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.htop .sign{flex:1 1 420px}
+.hbtns{display:flex;gap:8px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.hcard h2{font-size:28px}
+.bi{margin:0;font-size:clamp(18px,2.2vw,26px);font-weight:700;text-align:center;line-height:1.5}
+.bi[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
+.bi[dir=ltr]{font-family:Barlow,sans-serif}
+.bigcode{font:800 clamp(96px,16vw,220px)/1 var(--num);text-align:center;background:var(--exit);color:#fff;border:8px solid #e3e9e6;border-radius:12px;padding:12px 0;letter-spacing:.08em;box-shadow:0 0 80px #12a35a55}
+.hstat{display:flex;justify-content:center;gap:12px;align-items:baseline;font-size:20px}
+.hstat b{font:800 46px/1 var(--num)}
+.qr{background:#fff;border-radius:10px;padding:10px;width:min(240px,70%);align-self:center}
+.qr svg,.qr img{display:block;width:100%;height:auto}
+.qr.sm{width:150px}
+.qr[hidden]{display:none}
+.sm{font-size:14px;color:var(--mute);margin:0;text-align:center;overflow-wrap:anywhere}
+.btn.big{min-height:66px;font-size:23px}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.board li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:#0a1714;font-size:21px}
+.rk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#24403a;font:800 19px/1 var(--num);flex:none}
+.m0 .rk{background:#f2c94c;color:#3a2a00}
+.m1 .rk{background:#c9d2d0;color:#222}
+.m2 .rk{background:#c98b4c;color:#2a1600}
+.board .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board b{font:800 28px/1 var(--num)}
+.x{background:none;border:0;color:var(--mute);font-size:24px;min-width:44px;min-height:44px}
+.board .empty{color:var(--mute);font-size:16px;justify-content:center}
+.af h3{margin:6px 0 8px;font-size:16px}
+.arow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.arow input{flex:1 1 140px}
+.hfoot{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hp{max-width:440px;margin:30px auto 0;width:100%}
+</style>
+
+<main id="app"></main>
+<div class="ov" id="ov" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const COL=['#e5383b','#ffc43d','#2ec46d','#3a86ff','#a46be8'];
+const KP=['','','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'];
+const FQ=[262,294,330,349,392,440];
+const T={
+en:{title:'Escape the Office',sub:'Annual meeting game',
+intro:'It is late after the annual meeting. The power cuts out and every door in the office locks itself. Open 6 locks and reach the exit first to win the prize.',
+rules:['Everyone starts together when the organizer shows the start code on the big screen.','Every player gets different codes, so copying your neighbour will not work.','A hint costs 60 seconds on your time.'],
+nameL:'Your name',nameL2:'Name',nameP:'e.g. Sara Ahmed',ready:"I'm ready",needName:'Write your name first.',
+hi:'Hi {n}!',waitT:'Waiting for the start',waitP:'Type the 4-digit start code from the big screen.',changeName:'Change name',
+roomOf:'Lock {n} of 6',rooms:['Reception','Pharmacy','Clinic','Lab','Elevator',"Manager's office"],
+r0:'The reception door has a number lock. The receptionist left a note stuck on the glass.',
+h0:"Each letter sits on one of the lock's buttons, like an old phone. Type the button for each letter.",
+r1:'The pharmacist left a prescription on the counter. Work out what each pill is worth to find the code.',
+h1:'Solve the lines from top to bottom. Careful: × is done before +.',
+r2:'The heart monitor beats in groups. Count the beats in each group to get the 4-digit code. A long flat line means the code starts again.',
+h2:'The first group has {d} beats.',
+r3:'The lab is pitch dark. Drag your finger across the wall to shine your flashlight and find the code.',
+h3:'Only numbers with dots under them count. 1 dot is the first digit, 2 dots the second, and so on.',
+r4:'The elevator only moves if you copy its pattern. Watch the buttons light up, then press them in the same order.',
+h4:'The pattern starts with {s}.',
+r5:"The exit key is inside the manager's safe. Type the numbers on your colored keys in the order of the keyholes, 1 to 5.",
+h5:'Keyhole 1 is {c}, and that key shows {d}. Carry on from there.',
+dragHere:'Drag your finger here',sound:'Sound',watch:'Watch the pattern',watching:'Watch carefully…',yourTurn:'Your turn: press the same floors.',wrongFloor:'Wrong floor! Watch again and retry.',
+hint:'Hint (+60 s)',jam:'Lock jammed. Wait {s} s',wrong:'Wrong code',open:'Lock open!',found:'You found the {c} key. Remember its number.',next:'Next room',
+colors:['red','yellow','green','blue','purple'],keys:'Your keys',
+winT:'You escaped!',winRun:'Run to the organizer and show this screen.',time:'Escape time',code:'Victory code',hintsN:'Hints used',now:'Time now',organizer:'Organizer',
+hostT:'Organizer screen',pass:'Organizer password',enter:'Open',badPass:'Wrong password',startBtn:'Start the game',elapsed:'Game time',backup:'Backup code if a phone rejects the start code',linkL:'Paste the game link to show a QR code for phones',check:'Add a player who escaped',codeL:'Victory code',add:'Add',badV:'That is not a valid victory code.',dupV:'This code is already on the board.',board:'Leaderboard',emptyB:'No one has escaped yet.',resetGame:'New game (clear board)',resetDev:'Reset the game on this phone',sure:'Clear the leaderboard and stop the game?',sureDev:'Reset the game on this phone?',done:'Done. This phone is ready for a new player.',yes:'Yes',cancel:'Cancel',back:'Back to the game',
+join:'Open the game link on your phone, pick a language and write your name.',enterCode:'Type this start code on your phone'},
+ku:{title:'لە ئۆفیس دەرباز بە',sub:'یاری کۆبوونەوەی ساڵانە',
+intro:'درەنگانی شەوە، دوای کۆبوونەوەی ساڵانە. کارەبا دەبڕێت و هەموو دەرگاکانی ئۆفیس خۆیان دادەخەن. ٦ قفڵ بکەرەوە و یەکەم کەس بە کە دەگاتە دەرگای دەرچوون، بۆ ئەوەی خەڵاتەکە ببەیتەوە.',
+rules:['هەمووان پێکەوە دەست پێدەکەن کاتێک ڕێکخەر کۆدی دەستپێکردن لەسەر شاشە گەورەکە پیشان دەدات.','کۆدەکانی هەر یاریزانێک جیاوازن، بۆیە کۆپیکردن لە هاوڕێکەت سوودی نییە.','هەر یارمەتییەک ٦٠ چرکە دەخاتە سەر کاتەکەت.'],
+nameL:'ناوت',nameL2:'ناو',nameP:'بۆ نموونە: سارا ئەحمەد',ready:'ئامادەم',needName:'سەرەتا ناوت بنووسە.',
+hi:'سڵاو {n}!',waitT:'چاوەڕوانی دەستپێکردن',waitP:'کۆدی ٤ ژمارەیی دەستپێکردن لە شاشە گەورەکەوە بنووسە.',changeName:'گۆڕینی ناو',
+roomOf:'قفڵی {n} لە 6',rooms:['پێشوازی','دەرمانخانە','کلینیک','تاقیگە','ئاسانسۆر','ژووری بەڕێوەبەر'],
+r0:'دەرگای پێشوازی قفڵێکی ژمارەیی پێوەیە. پێشوازیکار تێبینییەکی بە شووشەکەوە نووساندووە.',
+h0:'هەر پیتێک لەسەر یەکێک لە دوگمەکانی قفڵەکەیە، وەک تەلەفۆنی کۆن. ژمارەی دوگمەی هەر پیتێک بنووسە.',
+r1:'دەرمانساز ڕەچەتەیەکی لەسەر مێزەکە بەجێهێشتووە. بزانە هەر حەبێک بەرامبەر چەندە، بۆ ئەوەی کۆدەکە بدۆزیتەوە.',
+h1:'دێڕەکان لە سەرەوە بۆ خوارەوە چارەسەر بکە. ئاگاداربە: لێکدان (×) پێش کۆکردنەوە (+) دەکرێت.',
+r2:'مۆنیتەری دڵ بە کۆمەڵ لێدەدات. لێدانەکانی هەر کۆمەڵێک بژمێرە؛ ئەوە کۆدە ٤ ژمارەییەکەیە. هێڵی ڕاستی درێژ واتە کۆدەکە لە سەرەتاوە دەست پێدەکاتەوە.',
+h2:'کۆمەڵی یەکەم {d} لێدانە.',
+r3:'تاقیگەکە زۆر تاریکە. پەنجەت بەسەر دیوارەکەدا ڕابکێشە بۆ ئەوەی چرا دەستییەکەت دیوارەکە ڕووناک بکاتەوە و کۆدەکە بدۆزیتەوە.',
+h3:'تەنها ئەو ژمارانە حیساب دەکرێن کە خاڵیان لەژێرە. یەک خاڵ ژمارەی یەکەمە، دوو خاڵ ژمارەی دووەم، هتد.',
+r4:'ئاسانسۆرەکە تەنها ئەو کاتە دەجووڵێت کە نەخشەکەی دووبارە بکەیتەوە. سەیری داگیرسانی دوگمەکان بکە، پاشان بە هەمان ڕیز دایانبگرە.',
+h4:'نەخشەکە بەمانە دەست پێدەکات: {s}',
+r5:'کلیلی دەرچوون لەناو سندوقی بەڕێوەبەردایە. ژمارەی سەر کلیلە ڕەنگاوڕەنگەکانت بە ڕیزی کونی کلیلەکان (١ تا ٥) بنووسە.',
+h5:'کونی ١ {c}ە، کلیلەکەی ژمارە {d}ی لەسەرە. لەوێوە بەردەوام بە.',
+dragHere:'پەنجەت لێرە ڕابکێشە',sound:'دەنگ',watch:'سەیری نەخشەکە بکە',watching:'بە وردی سەیر بکە…',yourTurn:'نۆرەی تۆیە: هەمان نهۆمەکان دابگرە.',wrongFloor:'نهۆمی هەڵە! دووبارە سەیر بکە و هەوڵ بدەرەوە.',
+hint:'یارمەتی (٦٠ چرکە سزا)',jam:'قفڵەکە گیرا. {s} چرکە چاوەڕێ بکە',wrong:'کۆدی هەڵە',open:'قفڵەکە کرایەوە!',found:'کلیلی {c}ت دۆزییەوە. ژمارەکەی لەبیر بێت.',next:'ژووری داهاتوو',
+colors:['سوور','زەرد','سەوز','شین','مۆر'],keys:'کلیلەکانت',
+winT:'دەرباز بوویت!',winRun:'ڕابکە بۆ لای ڕێکخەر و ئەم شاشەیەی پیشان بدە.',time:'کاتی دەربازبوون',code:'کۆدی سەرکەوتن',hintsN:'یارمەتی بەکارهاتوو',now:'کاتی ئێستا',organizer:'ڕێکخەر',
+hostT:'شاشەی ڕێکخەر',pass:'وشەی نهێنی ڕێکخەر',enter:'کردنەوە',badPass:'وشەی نهێنی هەڵەیە',startBtn:'دەستپێکردنی یاری',elapsed:'کاتی یاری',backup:'کۆدی یەدەگ ئەگەر مۆبایلێک کۆدی دەستپێکردنی قبووڵ نەکرد',linkL:'لینکی یارییەکە لێرە دابنێ بۆ پیشاندانی QR بۆ مۆبایلەکان',check:'زیادکردنی یاریزانێک کە دەرباز بووە',codeL:'کۆدی سەرکەوتن',add:'زیادکردن',badV:'ئەمە کۆدی سەرکەوتنی دروست نییە.',dupV:'ئەم کۆدە پێشتر زیادکراوە.',board:'ڕیزبەندی براوەکان',emptyB:'هێشتا کەس دەرباز نەبووە.',resetGame:'یاری نوێ (سڕینەوەی ڕیزبەندی)',resetDev:'سڕینەوەی یاری لەسەر ئەم مۆبایلە',sure:'ڕیزبەندییەکە بسڕدرێتەوە و یارییەکە ڕابگیرێت؟',sureDev:'یارییەکە لەسەر ئەم مۆبایلە بسڕدرێتەوە؟',done:'تەواو. ئەم مۆبایلە ئامادەیە بۆ یاریزانێکی نوێ.',yes:'بەڵێ',cancel:'پاشگەزبوونەوە',back:'گەڕانەوە بۆ یاری',
+join:'لینکی یارییەکە لە مۆبایلەکەت بکەرەوە، زمانێک هەڵبژێرە و ناوت بنووسە.',enterCode:'ئەم کۆدی دەستپێکردنە لە مۆبایلەکەت بنووسە'}};
+
+const $=(s)=>document.querySelector(s);
+const esc=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=(s)=>{let h=2166136261>>>0;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h>>>0};
+const rng=(a)=>()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const PK='ruya-escape-v1',HK='ruya-escape-host-v1';
+const DEF=location.href.split('#')[0];
+const fresh=()=>({lang:'ku',snd:true,name:'',seed:0,stage:'welcome',start:0,room:0,pen:0,hints:[],wrong:0,jam:0,end:0,vcode:''});
+let S=Object.assign(fresh(),load(PK)||{});
+let HS=Object.assign({ok:false,started:0,board:[],link:DEF},load(HK)||{});if(!HS.link||HS.link.includes('claude.ai'))HS.link=DEF;
+const P=()=>save(PK,S),HP=()=>save(HK,HS);
+const t=(k,v={})=>{const s=T[S.lang][k]??T.en[k];return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
+const mmss=(s)=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const el=()=>S.start?((S.end||Date.now())-S.start)/1000+S.pen:0;
+
+/* start code: changes every 5 minutes, accepted for about 15 */
+const WIN=300000,BACKUP='2480';
+const startCode=(w)=>String(1000+H('ruya-start|'+w)%9000);
+const checkStart=(c)=>{const w=Math.floor(Date.now()/WIN);for(let d=-2;d<=1;d++)if(startCode(w+d)===c)return true;return c===BACKUP};
+
+/* victory code: escape seconds + random tag + checksum, scrambled into 6 letters */
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MOD=1n<<30n,MUL=654321901n;
+const md=(x)=>((x%MOD)+MOD)%MOD;
+let INV=MUL;for(let i=0;i<6;i++)INV=md(INV*(2n-md(MUL*INV)));
+const vh=(sec,r)=>H('ruya-win|'+sec+'|'+r)%1000;
+const mkCode=(s)=>{const sec=Math.min(9999,Math.round(s)),r=Math.floor(Math.random()*100);let x=md(BigInt((sec*100+r)*1000+vh(sec,r))*MUL),o='';for(let i=0;i<6;i++){o=AL[Number(x%32n)]+o;x/=32n}return o.slice(0,3)+'-'+o.slice(3)};
+const norm=(c)=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const rdCode=(c)=>{c=norm(c);if(c.length!==6)return null;let x=0n;for(const ch of c){const i=AL.indexOf(ch);if(i<0)return null;x=x*32n+BigInt(i)}const n=md(x*INV);if(n>=1000000000n)return null;const N=Number(n),h=N%1000,q=Math.floor(N/1000),r=q%100,sec=Math.floor(q/100);return vh(sec,r)===h?sec:null};
+
+/* every player gets their own puzzles from a private seed */
+const gen=(seed)=>{const r=rng(seed),int=(a,b)=>a+Math.floor(r()*(b-a+1)),shuf=(a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const W=['RUYA','CARE','HEAL','LIFE','DOSE','PILL','CURE','LABS'][int(0,7)];
+  const wc=[...W].map(ch=>KP.findIndex(s=>s.includes(ch))).join('');
+  const R=int(6,12),B=int(2,5);let Y=int(2,5);if(Y===B)Y=B===5?2:B+1;
+  const ecg=[0,0,0,0].map(()=>int(1,5)),lab=[0,0,0,0].map(()=>int(0,9)),dec=[0,0,0].map(()=>int(0,9)),slots=shuf([0,1,2,3,4,5,6,7]);
+  const sim=[];while(sim.length<6){const n=int(1,6);if(n!==sim[sim.length-1])sim.push(n)}
+  const keys=[0,0,0,0,0].map(()=>int(1,9)),order=shuf([0,1,2,3,4]);
+  return{W,R,B,Y,ecg,lab,dec,slots,sim,keys,order,ans:[wc,String(Y+B*R),ecg.join(''),lab.join(''),sim.join(''),order.map(i=>keys[i]).join('')]}};
+let G=null;const g=()=>G||(G=gen(S.seed));
+
+/* sound */
+let AC=null;
+const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}};
+const tone=(f,d=.12,type='sine',v=.14)=>{if(!AC||!S.snd)return;try{const o=AC.createOscillator(),gn=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(v,n);gn.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(gn).connect(AC.destination);o.start(n);o.stop(n+d+.03)}catch(e){}};
+const chime=()=>[523,659,784,1047].forEach((f,k)=>setTimeout(()=>tone(f,.2,'triangle',.13),k*110));
+const buzz=()=>{tone(130,.32,'square',.07);try{navigator.vibrate&&navigator.vibrate(180)}catch(e){}};
+
+const app=$('#app'),ov=$('#ov');
+const sign=(a,b,big,cls='')=>`<div class="sign ${big?'big':''} ${cls}"><svg class="sr" aria-hidden="true"><use href="#run"/></svg><div class="st"><b dir="auto">${a}</b>${b?`<small dir="auto">${b}</small>`:''}</div><svg class="sa" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h26M22 9l11 11-11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+const applyLang=()=>{const r=document.documentElement;r.lang=S.lang==='ku'?'ckb':'en';r.dir=S.lang==='ku'?'rtl':'ltr'};
+const setLang=(l)=>{S.lang=l;P();render()};
+
+function bar(){const on=S.stage==='room'||S.stage==='win';
+  $('#locks').innerHTML=on?[0,1,2,3,4,5].map(i=>`<i class="${i<S.room?'on':i===S.room?'cur':''}"></i>`).join(''):'';
+  const c=$('#clock');c.hidden=!on;c.textContent=mmss(el());
+  $('#langBtn').textContent=S.lang==='ku'?'English':'کوردی'}
+
+/* keypad shared by every number lock */
+let kpH=null;
+const keypad=(len)=>`<div class="kp"><div class="slots ltr" id="slots">${'<i></i>'.repeat(len)}</div><p class="msg" id="msg" role="status"></p><div class="keys ltr">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}"><b>${n}</b><small>${KP[n]}</small></button>`).join('')}<button type="button" data-k="clr" aria-label="Clear"><b>C</b><small></small></button><button type="button" data-k="0"><b>0</b><small></small></button><button type="button" data-k="del" aria-label="Delete"><b>⌫</b><small></small></button></div></div>`;
+const jamMsg=()=>{const m=$('#msg');if(m)m.textContent=t('jam',{s:Math.ceil((S.jam-Date.now())/1000)})};
+function bindKp(len,check){let buf='';const sl=$('#slots'),msg=$('#msg');
+  const show=()=>[...sl.children].forEach((c,i)=>c.textContent=buf[i]||'');
+  kpH=(k)=>{if(Date.now()<S.jam)return jamMsg();if(sl.classList.contains('busy'))return;
+    if(k==='del')buf=buf.slice(0,-1);else if(k==='clr')buf='';else if(buf.length<len){buf+=k;tone(520+Number(k)*45,.05,'square',.04)}
+    show();msg.textContent='';
+    if(buf.length===len){sl.classList.add('busy');setTimeout(()=>{
+      if(check(buf)){sl.classList.add('ok');S.wrong=0;P();return}
+      S.wrong++;if(S.wrong>=3){S.jam=Date.now()+10000;S.wrong=0}P();
+      sl.classList.add('bad');buzz();msg.textContent=t('wrong');
+      setTimeout(()=>{sl.classList.remove('bad','busy');buf='';show();if(Date.now()<S.jam)jamMsg()},650)},180)}};
+  document.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>kpH(b.dataset.k))}
+
+function rWelcome(){
+  app.innerHTML=`<section class="scr">
+  <svg class="hall" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="glow" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#12a35a" stop-opacity=".6"/><stop offset="1" stop-color="#12a35a" stop-opacity="0"/></radialGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123029"/><stop offset="1" stop-color="#0a1613"/></linearGradient></defs>
+  <rect width="400" height="200" fill="#060e0c"/><path d="M0 0 160 62v86L0 200z" fill="#0e1e1a"/><path d="M400 0 240 62v86l160 52z" fill="#0b1815"/><path d="M0 200 160 148h80l160 52z" fill="url(#fl)"/><path d="M0 0 160 62h80L400 0z" fill="#040908"/>
+  <path d="M40 40 92 58v78l-52 20z" fill="#13241f"/><path d="M360 40l-52 18v78l52 20z" fill="#112420"/><rect x="160" y="62" width="80" height="86" fill="#08130f"/>
+  <rect x="100" y="10" width="200" height="170" fill="url(#glow)"/><rect x="178" y="84" width="44" height="64" fill="#162823" stroke="#2f4a43" stroke-width="2"/><rect x="183" y="68" width="34" height="11" rx="1" fill="#12a35a"/><path d="M188 74h12" stroke="#fff" stroke-width="2"/>
+  ${[0,1,2,3,4,5].map(k=>`<g transform="translate(${193+(k%2)*14} ${93+Math.floor(k/2)*17})"><path d="M-3 0v-3a3 3 0 0 1 6 0v3" stroke="#c9d2d0" fill="none" stroke-width="1.6"/><rect x="-4.5" y="0" width="9" height="7" rx="1" fill="#c9d2d0"/></g>`).join('')}
+  <ellipse cx="200" cy="162" rx="70" ry="7" fill="#12a35a" opacity=".16"/></svg>
+  ${sign(t('title'),'Ruya Alsihiya · '+t('sub'),true,'over')}
+  <div class="langs"><button type="button" class="lb ${S.lang==='ku'?'on':''}" data-l="ku">کوردی</button><button type="button" class="lb ${S.lang==='en'?'on':''}" data-l="en">English</button></div>
+  <p class="lead">${t('intro')}</p>
+  <ul class="rules">${t('rules').map(x=>`<li>${x}</li>`).join('')}</ul>
+  <form class="card" id="nf"><label for="nm">${t('nameL')}</label><div class="nrow"><input id="nm" maxlength="30" autocomplete="off" placeholder="${esc(t('nameP'))}" value="${esc(S.name)}"><button class="btn">${t('ready')}</button></div><p class="err" id="err" role="alert"></p></form>
+  <button type="button" class="link" id="org">${t('organizer')}</button></section>`;
+  document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  $('#nf').onsubmit=(e)=>{e.preventDefault();const n=$('#nm').value.trim();if(!n){$('#err').textContent=t('needName');return}
+    S.name=n;if(!S.seed){S.seed=(Math.random()*2147483646|0)+1;G=null}S.stage='wait';P();render()};
+  $('#org').onclick=()=>{location.hash='host'}}
+
+function rWait(){
+  app.innerHTML=`<section class="scr">${sign(t('title'),'Ruya Alsihiya')}<h1 class="h">${t('waitT')}</h1><p class="lead">${t('hi',{n:esc(S.name)})} ${t('waitP')}</p><div class="card">${keypad(4)}</div><button type="button" class="link" id="chg">${t('changeName')}</button></section>`;
+  bindKp(4,(c)=>{if(!checkStart(c))return false;S.start=Date.now();S.stage='room';S.room=0;S.wrong=0;P();chime();setTimeout(render,450);return true});
+  $('#chg').onclick=()=>{S.stage='welcome';P();render()}}
+
+/* the six rooms */
+const PL={r:'<svg width="48" height="24" viewBox="0 0 48 24"><rect x="2" y="3" width="44" height="18" rx="9" fill="#fff" stroke="#c9c2b0"/><path d="M11 3h13v18H11a9 9 0 0 1 0-18z" fill="#e5383b"/><rect x="8" y="6" width="12" height="3" rx="1.5" fill="#fff" opacity=".45"/></svg>',
+  b:'<svg width="25" height="25" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#3a86ff"/><path d="M4 13h18" stroke="#1d5fd1" stroke-width="2"/><circle cx="9" cy="8" r="2.6" fill="#fff" opacity=".4"/></svg>',
+  y:'<svg width="36" height="24" viewBox="0 0 36 24"><ellipse cx="18" cy="12" rx="16" ry="10" fill="#ffc43d"/><ellipse cx="13" cy="8" rx="5" ry="2.4" fill="#fff" opacity=".5"/></svg>'};
+const op=(o)=>`<i>${o}</i>`;
+const SC=[
+ (G)=>`<svg viewBox="0 0 400 220" role="img" aria-label="note on the door"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5a52"/><stop offset="1" stop-color="#173a34"/></linearGradient></defs>
+  <rect width="400" height="220" fill="#0f201c"/><rect y="198" width="400" height="22" fill="#0a1613"/><rect x="78" y="8" width="244" height="212" fill="#2a3533"/><rect x="88" y="18" width="224" height="202" fill="url(#gl)"/>
+  <path d="M112 18 88 110V64l12-46z" fill="#ffffff14"/><path d="M300 18 232 220h20l60-170z" fill="#ffffff0d"/>
+  <rect x="140" y="30" width="120" height="22" rx="3" fill="#ffffff12"/><text x="200" y="46" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="15" fill="#ffffff80" letter-spacing="2">RUYA ALSIHIYA</text>
+  <rect x="292" y="104" width="7" height="58" rx="3.5" fill="#c9d2d0"/>
+  <g transform="rotate(-6 200 134)"><rect x="143" y="86" width="124" height="112" fill="#00000066"/><rect x="138" y="80" width="124" height="112" fill="#ffd23f"/><rect x="138" y="80" width="124" height="16" fill="#efbd22"/>
+  <path transform="translate(150 102)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#1d1d1d"/>
+  <text x="200" y="168" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="40" fill="#1d1d1d">${G.W}</text></g></svg>`,
+ (G)=>`<div class="shelf"><div class="rx ltr"><div class="rxh"><b>Rx</b><span>Ruya Alsihiya Pharmacy</span></div>
+  <div class="eq">${PL.r}${op('+')}${PL.r}${op('+')}${PL.r}${op('=')}<b>${3*G.R}</b></div>
+  <div class="eq">${PL.r}${op('+')}${PL.b}${op('+')}${PL.b}${op('=')}<b>${G.R+2*G.B}</b></div>
+  <div class="eq">${PL.b}${op('×')}${PL.y}${op('+')}${PL.r}${op('=')}<b>${G.B*G.Y+G.R}</b></div>
+  <div class="eq q">${PL.y}${op('+')}${PL.b}${op('×')}${PL.r}${op('=')}<b>?</b></div>
+  <svg class="sg" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 20c10-14 16-14 14 0s10-16 18-6 6 10 14-2 10 8 20-4 12 6 22 0 10-4 20-2" fill="none" stroke="#2b4a8a" stroke-width="2"/></svg></div></div>`,
+ ()=>`<div class="mon"><div class="monh ltr"><span>ECG II</span><span class="hr"><svg id="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.6 11.7A5.6 5.6 0 0 1 12 4a5.6 5.6 0 0 1 9.4 7.7z" fill="#ff5a5f"/></svg><b id="bpm">--</b></span><span>SpO₂ 98</span></div><canvas id="ecg" aria-label="heart monitor"></canvas><div class="monf ltr"><span>25 mm/s</span><button type="button" class="snd" id="snd"></button></div></div>`,
+ (G)=>{const sl=[[46,64],[120,56],[196,70],[270,50],[350,62],[64,170],[196,176],[318,168]];
+  const stk=(p,d,n)=>`<g transform="translate(${p[0]} ${p[1]})"><rect x="-17" y="-24" width="34" height="${n?46:40}" rx="3" fill="#fffdf4" stroke="#b9b29f"/><text y="6" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="28" fill="#183a32">${d}</text>${Array.from({length:n},(_,k)=>`<circle cx="${(k-(n-1)/2)*7}" cy="15" r="2.6" fill="#e5383b"/>`).join('')}</g>`;
+  const st=G.lab.map((d,k)=>stk(sl[G.slots[k]],d,k+1)).join('')+G.dec.map((d,k)=>stk(sl[G.slots[4+k]],d,0)).join('');
+  return `<div class="dark" id="dark"><svg viewBox="0 0 400 260" aria-hidden="true"><defs><pattern id="tl" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0v25" fill="none" stroke="#cdc6b3"/></pattern><g id="fk"><path d="M-6-34h12v14l13 24a5 5 0 0 1-4 7h-30a5 5 0 0 1-4-7l13-24z" fill="#d9f1f7" stroke="#6b97a3" stroke-width="2"/><path d="M-14-2h28l3 6a5 5 0 0 1-4 7h-26a5 5 0 0 1-4-7z" fill="currentColor"/></g></defs>
+  <rect width="400" height="260" fill="#e7e2d4"/><rect width="400" height="260" fill="url(#tl)"/><rect x="10" y="100" width="180" height="9" fill="#7a5a3a"/><rect x="220" y="96" width="170" height="9" fill="#7a5a3a"/>
+  <use href="#fk" x="84" y="100" style="color:#2ec46d"/><use href="#fk" x="160" y="100" style="color:#3a86ff"/><use href="#fk" x="236" y="96" style="color:#ffc43d"/><use href="#fk" x="312" y="96" style="color:#e5383b"/>
+  <rect y="214" width="400" height="46" fill="#55625f"/><rect y="214" width="400" height="5" fill="#8d9a97"/>
+  <g fill="#3b4644"><rect x="358" y="160" width="10" height="54"/><rect x="340" y="206" width="44" height="8" rx="2"/><rect x="352" y="146" width="18" height="18" rx="3" transform="rotate(-20 361 155)"/><rect x="344" y="184" width="30" height="5"/></g>
+  <g fill="#9fb7bd"><rect x="120" y="190" width="6" height="24" rx="3"/><rect x="132" y="186" width="6" height="28" rx="3"/><rect x="144" y="192" width="6" height="22" rx="3"/><rect x="112" y="204" width="46" height="5"/></g>${st}</svg>
+  <div class="shade"></div><p class="drag">${t('dragHere')}</p></div>`},
+ ()=>`<div class="elev ltr"><div class="fd"><span id="fl">G</span></div><div class="ebs">${[5,6,3,4,1,2].map(n=>`<button type="button" class="eb" data-f="${n}">${n}</button>`).join('')}</div><div class="sp" id="sp">${'<i></i>'.repeat(6)}</div></div>`,
+ (G)=>`<div class="safe ltr"><div class="dial" aria-hidden="true"><i></i></div><div class="holes">${G.order.map((k,p)=>`<div class="hole"><i style="--c:${COL[k]}"></i><small>${p+1}</small></div>`).join('')}</div></div>`];
+
+const inv=()=>`<div class="inv" aria-label="${t('keys')}">${COL.map((c,k)=>{const has=k<S.room;return `<span class="${has?'':'no'}"><svg style="color:${has?c:'#4a5f59'}"><use href="#key"/></svg><b>${has?g().keys[k]:'?'}</b></span>`}).join('')}</div>`;
+const hintText=(i)=>{const G=g();return i===2?t('h2',{d:G.ecg[0]}):i===4?t('h4',{s:`<span class="ltr">${G.sim.slice(0,3).join(' → ')}</span>`}):i===5?t('h5',{c:t('colors')[G.order[0]],d:G.keys[G.order[0]]}):t('h'+i)};
+const flashPen=()=>{const c=$('#clock');c.classList.add('pen');c.textContent=mmss(el());setTimeout(()=>c.classList.remove('pen'),1400)};
+
+function rRoom(){const i=S.room,G=g(),used=S.hints.includes(i);
+  app.innerHTML=`<section class="scr"><div class="rhead"><span class="tag">${t('roomOf',{n:i+1})}</span><h1>${t('rooms')[i]}</h1></div>${inv()}
+  <div class="scene">${SC[i](G)}</div><p class="story">${t('r'+i)}</p>
+  <div id="play">${i===4?`<div class="srow"><button type="button" class="btn" id="sw">${t('watch')}</button><p class="msg" id="smsg" role="status"></p></div>`:keypad(G.ans[i].length)}</div>
+  <div class="hint"><button type="button" class="hbtn" id="hb" ${used?'hidden':''}>${t('hint')}</button><p class="note" id="ht" ${used?'':'hidden'}>${hintText(i)}</p></div></section>`;
+  if(i===4)bindSimon();else bindKp(G.ans[i].length,(c)=>{if(c!==G.ans[i])return false;setTimeout(()=>solve(i),380);return true});
+  if(i===2){const b=$('#snd'),lb=()=>b.textContent=t('sound')+': '+(S.snd?'ON':'OFF');lb();b.onclick=()=>{S.snd=!S.snd;P();lb()};ecgRun(G.ecg)}
+  if(i===3)bindDark();
+  $('#hb').onclick=()=>{if(!S.hints.includes(i)){S.hints.push(i);S.pen+=60;P();flashPen()}$('#hb').hidden=true;$('#ht').hidden=false}}
+
+function solve(i){cancelAnimationFrame(raf);simonStop();kpH=null;chime();
+  if(i===5){S.end=Date.now();S.room=6;S.stage='win';S.vcode=mkCode(el());P();return render()}
+  S.room=i+1;P();bar();const c=COL[i];
+  ov.innerHTML=`<div class="ovc"><p class="okt">${t('open')}</p><svg class="bigkey" style="color:${c}"><use href="#key"/></svg><p class="kd" style="color:${c}">${g().keys[i]}</p><p>${t('found',{c:t('colors')[i]})}</p><button type="button" class="btn" id="nx">${t('next')}</button></div>`;
+  ov.hidden=false;$('#nx').focus();$('#nx').onclick=()=>{ov.hidden=true;render();scrollTo(0,0)}}
+
+/* heart monitor: beats in groups, the trace fades so players must watch live */
+let raf=0;
+function ecgRun(d){const cv=$('#ecg'),ctx=cv.getContext('2d'),beats=[];let tm=.8;
+  d.forEach(n=>{for(let k=0;k<n;k++){beats.push(tm);tm+=.5}tm+=1.1});const per=tm+2.4;
+  const wave=(x)=>x<0||x>.44?0:x<.08?.12*Math.sin(Math.PI*x/.08):x<.11?0:x<.13?-.12:x<.15?-.12+(x-.13)*57.5:x<.17?1-(x-.15)*65:x<.2?-.3+(x-.17)*10:x<.26?0:x<.42?.2*Math.sin(Math.PI*(x-.26)/.16):0;
+  const val=(s)=>{const p=((s%per)+per)%per;let v=0;for(const b of beats){const x=p-b;if(x>=0&&x<.44)v+=wave(x)}return v+Math.sin(s*31)*.012};
+  let W=0,Hh=0,dpr=1,last=0;const pts=[],t0=performance.now()/1000;
+  const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr};
+  fit();const ecgRO=new ResizeObserver(fit);ecgRO.observe(cv);
+  const bpm=$('#bpm'),heart=$('#heart');
+  const fr=(now)=>{if(!cv.isConnected){ecgRO.disconnect();return}const s=now/1000-t0;if(s-last>1)last=s-.05;
+    for(let u=last;u<s;u+=.005)pts.push([u,val(u)]);
+    const c=Math.floor(s/per);for(const cc of [c-1,c])for(const b of beats){const pk=cc*per+b+.15;if(pk>last&&pk<=s){bpm.textContent=70+Math.floor(Math.random()*12);heart.classList.remove('beat');void heart.getBBox;requestAnimationFrame(()=>heart.classList.add('beat'));tone(960,.07,'sine',.1)}}
+    last=Math.max(last,s);while(pts.length&&pts[0][0]<s-1.7)pts.shift();
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,Hh);const sp=W/3.4,mid=Hh*.62,amp=Hh*.48;
+    ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='#3dff8f';
+    for(let i=1;i<pts.length;i+=12){ctx.globalAlpha=Math.max(0,1-(s-pts[i][0])/1.7);ctx.beginPath();let px=-1;
+      for(let j=i-1;j<Math.min(i+12,pts.length);j++){const x=(pts[j][0]*sp)%W,y=mid-pts[j][1]*amp;if(px<0||x<px)ctx.moveTo(x,y);else ctx.lineTo(x,y);px=x}ctx.stroke()}
+    ctx.globalAlpha=1;const lp=pts[pts.length-1];if(lp){ctx.fillStyle='#d8ffe9';ctx.beginPath();ctx.arc((lp[0]*sp)%W,mid-lp[1]*amp,3.2,0,7);ctx.fill()}
+    raf=requestAnimationFrame(fr)};
+  raf=requestAnimationFrame(fr)}
+
+/* dark lab: a flashlight that follows the finger (lifted above it on touch screens) */
+function bindDark(){const d=$('#dark');const mv=(e)=>{const b=d.getBoundingClientRect(),off=e.pointerType==='touch'?64:0;
+  d.style.setProperty('--x',(e.clientX-b.left)+'px');d.style.setProperty('--y',(e.clientY-b.top-off)+'px');d.classList.add('lit')};
+  d.addEventListener('pointermove',mv);d.addEventListener('pointerdown',mv)}
+
+/* elevator: repeat the light pattern */
+let ST=[];const simonStop=()=>{ST.forEach(clearTimeout);ST=[]};
+function bindSimon(){const seq=g().sim,fl=$('#fl'),msg=$('#smsg'),sw=$('#sw');let idx=0,busy=false;
+  const dots=()=>[...$('#sp').children].forEach((x,k)=>x.classList.toggle('on',k<idx));
+  const lit=(n,ms)=>{const b=document.querySelector(`.eb[data-f="${n}"]`);b.classList.add('on');fl.textContent=n;tone(FQ[n-1],ms/1000*.9,'sine',.12);ST.push(setTimeout(()=>b.classList.remove('on'),ms))};
+  sw.onclick=()=>{if(busy)return;busy=true;idx=0;dots();msg.textContent=t('watching');sw.disabled=true;
+    seq.forEach((n,k)=>ST.push(setTimeout(()=>lit(n,520),400+k*780)));
+    ST.push(setTimeout(()=>{busy=false;sw.disabled=false;msg.textContent=t('yourTurn');fl.textContent='G'},400+seq.length*780))};
+  document.querySelectorAll('.eb').forEach(b=>b.onclick=()=>{if(busy)return;const n=+b.dataset.f;lit(n,220);
+    if(n!==seq[idx]){idx=0;dots();msg.textContent=t('wrongFloor');buzz();const e=$('.elev');e.classList.add('bad');ST.push(setTimeout(()=>e.classList.remove('bad'),450));return}
+    idx++;dots();if(idx===seq.length){busy=true;msg.textContent=t('open');ST.push(setTimeout(()=>solve(4),500))}})}
+
+function rWin(){
+  app.innerHTML=`<section class="scr win">${sign('EXIT','Ruya Alsihiya',true)}<h1 class="h">${t('winT')}</h1><p class="lead">${t('winRun')}</p>
+  <div class="ticket"><div><small>${t('nameL2')}</small><b dir="auto">${esc(S.name)}</b></div><div><small>${t('time')}</small><b class="ltr big">${mmss(el())}</b></div><div><small>${t('code')}</small><b class="ltr code">${esc(S.vcode)}</b></div><div><small>${t('hintsN')}</small><b class="ltr">${S.hints.length}</b></div><div><small>${t('now')}</small><b class="ltr" id="nowc">${new Date().toLocaleTimeString('en-GB')}</b></div></div>
+  <button type="button" class="link" id="org">${t('organizer')}</button>
+  <div class="confetti" aria-hidden="true">${Array.from({length:36},(_,k)=>`<i style="left:${(k*37)%100}%;background:${COL[k%5]};animation-delay:${(k%9)*.13}s"></i>`).join('')}</div></section>`;
+  $('#org').onclick=()=>{location.hash='host'}}
+
+/* organizer screen for the projector */
+const ask=(m,fn)=>{ov.innerHTML=`<div class="ovc"><p>${m}</p><div class="arow"><button type="button" class="btn" id="y">${t('yes')}</button><button type="button" class="btn ghost" id="n">${t('cancel')}</button></div></div>`;ov.hidden=false;$('#y').onclick=()=>{ov.hidden=true;fn()};$('#n').onclick=()=>{ov.hidden=true}};
+const goBack=()=>{location.hash=''};
+function drawQR(){const q=$('#qr');if(!q)return;if(!HS.link){q.hidden=true;return}q.hidden=false;
+  if(typeof qrcode!=='function'){q.innerHTML=`<p class="sm ltr" style="color:#111">${esc(HS.link)}</p>`;return}
+  try{const x=qrcode(0,'M');x.addData(HS.link);x.make();q.innerHTML=x.createSvgTag(6,2)}catch(e){q.innerHTML=`<p class="sm ltr" style="color:#111">${esc(HS.link)}</p>`}}
+function hMain(){const m=$('#hmain');
+  if(!HS.started){m.innerHTML=`<p class="bi" dir="ltr">${T.en.join}</p><p class="bi" dir="rtl">${T.ku.join}</p><div class="qr" id="qr" hidden></div><label for="lk" class="sm">${t('linkL')}</label><input id="lk" class="ltr" value="${esc(HS.link)}" placeholder="https://claude.ai/..." autocomplete="off"><button type="button" class="btn big" id="hs">${t('startBtn')}</button>`;
+    drawQR();$('#lk').oninput=(e)=>{HS.link=e.target.value.trim();HP();drawQR()};$('#hs').onclick=countdown;return}
+  m.innerHTML=`<p class="bi" dir="ltr">${T.en.enterCode}</p><p class="bi" dir="rtl">${T.ku.enterCode}</p><div class="bigcode ltr" id="bc">${startCode(Math.floor(Date.now()/WIN))}</div><div class="hstat"><span>${t('elapsed')}</span><b class="ltr" id="hel">${mmss((Date.now()-HS.started)/1000)}</b></div><div class="qr sm" id="qr" hidden></div><p class="sm">${t('backup')}: <b class="ltr">${BACKUP}</b></p>`;drawQR()}
+function countdown(){let n=3;ov.hidden=false;const step=()=>{if(n===0){ov.hidden=true;HS.started=Date.now();HP();chime();hMain();return}ov.innerHTML=`<div class="cd">${n}</div>`;tone(440,.25,'triangle',.15);n--;setTimeout(step,1000)};step()}
+function hBoard(){const b=$('#board'),L=[...HS.board].sort((x,y)=>x.sec-y.sec);
+  b.innerHTML=L.length?L.map((e,k)=>`<li class="${k<3?'m'+k:''}"><span class="rk">${k+1}</span><span class="nm" dir="auto">${esc(e.name)}</span><b class="ltr">${mmss(e.sec)}</b><button type="button" class="x" data-c="${esc(e.code)}" aria-label="remove">×</button></li>`).join(''):`<li class="empty">${t('emptyB')}</li>`;
+  b.querySelectorAll('.x').forEach(x=>x.onclick=()=>{HS.board=HS.board.filter(e=>e.code!==x.dataset.c);HP();hBoard()})}
+function rHost(){
+  if(!HS.ok){app.innerHTML=`<section class="scr"><form class="card hp" id="pf"><h1 class="h">${t('hostT')}</h1><label for="pw" style="margin-top:14px">${t('pass')}</label><div class="nrow"><input id="pw" type="password" autocomplete="off"><button class="btn">${t('enter')}</button></div><p class="err" id="perr" role="alert"></p></form><button type="button" class="link" id="hb2">${t('back')}</button></section>`;
+    $('#pf').onsubmit=(e)=>{e.preventDefault();if(H('pw|'+$('#pw').value.trim().toLowerCase())===235903105){HS.ok=true;HP();render()}else $('#perr').textContent=t('badPass')};
+    $('#hb2').onclick=goBack;return}
+  app.innerHTML=`<section class="host"><div class="htop">${sign(t('title'),'Ruya Alsihiya · '+t('sub'))}<div class="hbtns"><button type="button" class="lang" id="hl">${S.lang==='ku'?'English':'کوردی'}</button><button type="button" class="lang" id="hb2">${t('back')}</button></div></div>
+  <div class="hgrid"><div class="hcard" id="hmain"></div>
+  <div class="hcard"><h2>${t('board')}</h2><ol class="board" id="board"></ol>
+  <form id="af" class="af"><h3>${t('check')}</h3><div class="arow"><input id="vc" class="ltr" placeholder="ABC-DEF" autocomplete="off" aria-label="${t('codeL')}" maxlength="9"><input id="vn" placeholder="${t('nameL2')}" aria-label="${t('nameL2')}" maxlength="30"><button class="btn">${t('add')}</button></div><p class="err" id="verr" role="alert"></p></form></div></div>
+  <div class="hfoot"><button type="button" class="link" id="hnew">${t('resetGame')}</button><button type="button" class="link" id="hdev">${t('resetDev')}</button></div></section>`;
+  hMain();hBoard();
+  $('#hl').onclick=()=>setLang(S.lang==='ku'?'en':'ku');$('#hb2').onclick=goBack;
+  $('#af').onsubmit=(e)=>{e.preventDefault();const code=norm($('#vc').value),sec=rdCode(code),er=$('#verr');
+    if(sec==null){er.textContent=t('badV');return}if(HS.board.some(x=>x.code===code)){er.textContent=t('dupV');return}
+    HS.board.push({code,sec,name:$('#vn').value.trim()||'—'});HP();er.textContent='';$('#vc').value='';$('#vn').value='';hBoard();chime();$('#vc').focus()};
+  $('#hnew').onclick=()=>ask(t('sure'),()=>{HS.started=0;HS.board=[];HP();render()});
+  $('#hdev').onclick=()=>ask(t('sureDev'),()=>{const l=S.lang;S=fresh();S.lang=l;G=null;P();$('#verr').textContent=t('done')})}
+
+function render(){cancelAnimationFrame(raf);simonStop();kpH=null;applyLang();
+  const host=location.hash==='#host';document.body.classList.toggle('hostmode',host);app.classList.toggle('wide',host);bar();
+  if(host)return rHost();if(S.stage!=='welcome'&&!S.seed)S.stage='welcome';
+  ({welcome:rWelcome,wait:rWait,room:rRoom,win:rWin}[S.stage]||rWelcome)()}
+
+$('#langBtn').onclick=()=>setLang(S.lang==='ku'?'en':'ku');
+addEventListener('hashchange',()=>{ov.hidden=true;render()});
+document.addEventListener('pointerdown',ac,{passive:true});
+document.addEventListener('keydown',(e)=>{if(!kpH||e.target.tagName==='INPUT')return;if(/^\d$/.test(e.key))kpH(e.key);else if(e.key==='Backspace')kpH('del')});
+setInterval(()=>{
+  if(S.stage==='room'&&location.hash!=='#host'){const c=$('#clock');if(!c.classList.contains('pen'))c.textContent=mmss(el())}
+  if(S.jam){if(Date.now()<S.jam)jamMsg();else{S.jam=0;P();const m=$('#msg');if(m)m.textContent=''}}
+  const n=$('#nowc');if(n)n.textContent=new Date().toLocaleTimeString('en-GB');
+  if(location.hash==='#host'&&HS.started){const b=$('#bc'),h=$('#hel');if(b)b.textContent=startCode(Math.floor(Date.now()/WIN));if(h)h.textContent=mmss((Date.now()-HS.started)/1000)}},250);
+
+/*@test*/
+const boot=(d)=>{if(d&&d.S)S=Object.assign(fresh(),d.S);if(d&&d.HS)HS=Object.assign(HS,d.HS);G=null;render()};
+window.claude?.hot?.snapshot?.(()=>({S,HS}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
