@@ -504,7 +504,7 @@ function hBoard(){const b=$('#board'),L=[...HS.board].sort((x,y)=>x.sec-y.sec);
   b.querySelectorAll('.x').forEach(x=>x.onclick=()=>{HS.board=HS.board.filter(e=>e.code!==x.dataset.c);HP();hBoard()})}
 function rHost(){
   if(!HS.ok){app.innerHTML=`<section class="scr"><form class="card hp" id="pf"><h1 class="h">${t('hostT')}</h1><label for="pw" style="margin-top:14px">${t('pass')}</label><div class="nrow"><input id="pw" type="password" autocomplete="off"><button class="btn">${t('enter')}</button></div><p class="err" id="perr" role="alert"></p></form><button type="button" class="link" id="hb2">${t('back')}</button></section>`;
-    $('#pf').onsubmit=(e)=>{e.preventDefault();if(H('pw|'+$('#pw').value.trim().toLowerCase())===235903105){HS.ok=true;HP();render()}else $('#perr').textContent=t('badPass')};
+    $('#pf').onsubmit=(e)=>{e.preventDefault();if(H('pw|'+$('#pw').value.trim().toLowerCase())===3759478161){HS.ok=true;HP();render()}else $('#perr').textContent=t('badPass')};
     $('#hb2').onclick=goBack;return}
   app.innerHTML=`<section class="host"><div class="htop">${sign(t('title'),'Ruya Alsihiya · '+t('sub'))}<div class="hbtns"><button type="button" class="lang" id="hl">${S.lang==='ku'?'English':'کوردی'}</button><button type="button" class="lang" id="hb2">${t('back')}</button></div></div>
   <div class="hgrid"><div class="hcard" id="hmain"></div>
