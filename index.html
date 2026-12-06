@@ -224,7 +224,12 @@ input:focus{border-color:var(--exit)}
 .board b{font:800 28px/1 var(--num)}
 .x{background:none;border:0;color:var(--mute);font-size:24px;min-width:44px;min-height:44px}
 .board .empty{color:var(--mute);font-size:16px;justify-content:center}
-.af h3{margin:6px 0 8px;font-size:16px}
+.bk summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px;display:flex;align-items:center}
+.live{margin:0;font-size:15px;color:var(--mute)}
+.live.on{color:#4fd48f}
+.sendst{margin:0;font-weight:700;color:var(--sticky)}
+.sendst.ok{color:#4fd48f}
+.board li.new{animation:pop .6s}
 .arow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .arow input{flex:1 1 140px}
 .hfoot{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
@@ -262,8 +267,8 @@ h5:'Keyhole 1 is {c}, and that key shows {d}. Carry on from there.',
 dragHere:'Drag your finger here',sound:'Sound',watch:'Watch the pattern',watching:'Watch carefully…',yourTurn:'Your turn: press the same floors.',wrongFloor:'Wrong floor! Watch again and retry.',
 hint:'Hint (+60 s)',jam:'Lock jammed. Wait {s} s',wrong:'Wrong code',open:'Lock open!',found:'You found the {c} key. Remember its number.',next:'Next room',
 colors:['red','yellow','green','blue','purple'],keys:'Your keys',
-winT:'You escaped!',winRun:'Run to the organizer and show this screen.',time:'Escape time',code:'Victory code',hintsN:'Hints used',now:'Time now',organizer:'Organizer',
-hostT:'Organizer screen',pass:'Organizer password',enter:'Open',badPass:'Wrong password',startBtn:'Start the game',elapsed:'Game time',backup:'Backup code if a phone rejects the start code',linkL:'Paste the game link to show a QR code for phones',check:'Add a player who escaped',codeL:'Victory code',add:'Add',badV:'That is not a valid victory code.',dupV:'This code is already on the board.',board:'Leaderboard',emptyB:'No one has escaped yet.',resetGame:'New game (clear board)',resetDev:'Reset the game on this phone',sure:'Clear the leaderboard and stop the game?',sureDev:'Reset the game on this phone?',done:'Done. This phone is ready for a new player.',yes:'Yes',cancel:'Cancel',back:'Back to the game',
+winT:'You escaped!',winRun:'Look at the big screen to see your place.',sending:'Sending your time to the big screen… keep this page open.',sent:'Your time was sent to the big screen.',live:'Live: players appear here automatically, fastest first.',conn:'Connecting…',notYet:'Players appear here automatically after you start the game.',time:'Escape time',code:'Victory code',hintsN:'Hints used',now:'Time now',organizer:'Organizer',
+hostT:'Organizer screen',pass:'Organizer password',enter:'Open',badPass:'Wrong password',startBtn:'Start the game',elapsed:'Game time',backup:'Backup code if a phone rejects the start code',linkL:'Paste the game link to show a QR code for phones',check:'Backup: add a player whose phone lost internet',codeL:'Victory code',add:'Add',badV:'That is not a valid victory code.',dupV:'This code is already on the board.',board:'Leaderboard',emptyB:'No one has escaped yet.',resetGame:'New game (clear board)',resetDev:'Reset the game on this phone',sure:'Clear the leaderboard and stop the game?',sureDev:'Reset the game on this phone?',done:'Done. This phone is ready for a new player.',yes:'Yes',cancel:'Cancel',back:'Back to the game',
 join:'Open the game link on your phone, pick a language and write your name.',enterCode:'Type this start code on your phone'},
 ku:{title:'لە ئۆفیس دەرباز بە',sub:'یاری کۆبوونەوەی ساڵانە',
 intro:'درەنگانی شەوە، دوای کۆبوونەوەی ساڵانە. کارەبا دەبڕێت و هەموو دەرگاکانی ئۆفیس خۆیان دادەخەن. ٦ قفڵ بکەرەوە و یەکەم کەس بە کە دەگاتە دەرگای دەرچوون، بۆ ئەوەی خەڵاتەکە ببەیتەوە.',
@@ -286,8 +291,8 @@ h5:'کونی ١ {c}ە، کلیلەکەی ژمارە {d}ی لەسەرە. لەوێ
 dragHere:'پەنجەت لێرە ڕابکێشە',sound:'دەنگ',watch:'سەیری نەخشەکە بکە',watching:'بە وردی سەیر بکە…',yourTurn:'نۆرەی تۆیە: هەمان نهۆمەکان دابگرە.',wrongFloor:'نهۆمی هەڵە! دووبارە سەیر بکە و هەوڵ بدەرەوە.',
 hint:'یارمەتی (٦٠ چرکە سزا)',jam:'قفڵەکە گیرا. {s} چرکە چاوەڕێ بکە',wrong:'کۆدی هەڵە',open:'قفڵەکە کرایەوە!',found:'کلیلی {c}ت دۆزییەوە. ژمارەکەی لەبیر بێت.',next:'ژووری داهاتوو',
 colors:['سوور','زەرد','سەوز','شین','مۆر'],keys:'کلیلەکانت',
-winT:'دەرباز بوویت!',winRun:'ڕابکە بۆ لای ڕێکخەر و ئەم شاشەیەی پیشان بدە.',time:'کاتی دەربازبوون',code:'کۆدی سەرکەوتن',hintsN:'یارمەتی بەکارهاتوو',now:'کاتی ئێستا',organizer:'ڕێکخەر',
-hostT:'شاشەی ڕێکخەر',pass:'وشەی نهێنی ڕێکخەر',enter:'کردنەوە',badPass:'وشەی نهێنی هەڵەیە',startBtn:'دەستپێکردنی یاری',elapsed:'کاتی یاری',backup:'کۆدی یەدەگ ئەگەر مۆبایلێک کۆدی دەستپێکردنی قبووڵ نەکرد',linkL:'لینکی یارییەکە لێرە دابنێ بۆ پیشاندانی QR بۆ مۆبایلەکان',check:'زیادکردنی یاریزانێک کە دەرباز بووە',codeL:'کۆدی سەرکەوتن',add:'زیادکردن',badV:'ئەمە کۆدی سەرکەوتنی دروست نییە.',dupV:'ئەم کۆدە پێشتر زیادکراوە.',board:'ڕیزبەندی براوەکان',emptyB:'هێشتا کەس دەرباز نەبووە.',resetGame:'یاری نوێ (سڕینەوەی ڕیزبەندی)',resetDev:'سڕینەوەی یاری لەسەر ئەم مۆبایلە',sure:'ڕیزبەندییەکە بسڕدرێتەوە و یارییەکە ڕابگیرێت؟',sureDev:'یارییەکە لەسەر ئەم مۆبایلە بسڕدرێتەوە؟',done:'تەواو. ئەم مۆبایلە ئامادەیە بۆ یاریزانێکی نوێ.',yes:'بەڵێ',cancel:'پاشگەزبوونەوە',back:'گەڕانەوە بۆ یاری',
+winT:'دەرباز بوویت!',winRun:'سەیری شاشە گەورەکە بکە بۆ ئەوەی ڕیزبەندیی خۆت ببینیت.',sending:'کاتەکەت دەنێردرێت بۆ شاشە گەورەکە… ئەم پەڕەیە دامەخە.',sent:'کاتەکەت نێردرا بۆ شاشە گەورەکە.',live:'ڕاستەوخۆ: یاریزانەکان خۆکارانە لێرە دەردەکەون، خێراترین لە سەرەوە.',conn:'پەیوەندی دەکرێت…',notYet:'دوای دەستپێکردنی یاری، یاریزانەکان خۆکارانە لێرە دەردەکەون.',time:'کاتی دەربازبوون',code:'کۆدی سەرکەوتن',hintsN:'یارمەتی بەکارهاتوو',now:'کاتی ئێستا',organizer:'ڕێکخەر',
+hostT:'شاشەی ڕێکخەر',pass:'وشەی نهێنی ڕێکخەر',enter:'کردنەوە',badPass:'وشەی نهێنی هەڵەیە',startBtn:'دەستپێکردنی یاری',elapsed:'کاتی یاری',backup:'کۆدی یەدەگ ئەگەر مۆبایلێک کۆدی دەستپێکردنی قبووڵ نەکرد',linkL:'لینکی یارییەکە لێرە دابنێ بۆ پیشاندانی QR بۆ مۆبایلەکان',check:'یەدەگ: زیادکردنی یاریزانێک کە ئینتەرنێتی مۆبایلەکەی پچڕاوە',codeL:'کۆدی سەرکەوتن',add:'زیادکردن',badV:'ئەمە کۆدی سەرکەوتنی دروست نییە.',dupV:'ئەم کۆدە پێشتر زیادکراوە.',board:'ڕیزبەندی براوەکان',emptyB:'هێشتا کەس دەرباز نەبووە.',resetGame:'یاری نوێ (سڕینەوەی ڕیزبەندی)',resetDev:'سڕینەوەی یاری لەسەر ئەم مۆبایلە',sure:'ڕیزبەندییەکە بسڕدرێتەوە و یارییەکە ڕابگیرێت؟',sureDev:'یارییەکە لەسەر ئەم مۆبایلە بسڕدرێتەوە؟',done:'تەواو. ئەم مۆبایلە ئامادەیە بۆ یاریزانێکی نوێ.',yes:'بەڵێ',cancel:'پاشگەزبوونەوە',back:'گەڕانەوە بۆ یاری',
 join:'لینکی یارییەکە لە مۆبایلەکەت بکەرەوە، زمانێک هەڵبژێرە و ناوت بنووسە.',enterCode:'ئەم کۆدی دەستپێکردنە لە مۆبایلەکەت بنووسە'}};
 
 const $=(s)=>document.querySelector(s);
@@ -298,9 +303,9 @@ const load=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e)
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const PK='ruya-escape-v1',HK='ruya-escape-host-v1';
 const DEF=location.href.split('#')[0];
-const fresh=()=>({lang:'ku',snd:true,name:'',seed:0,stage:'welcome',start:0,room:0,pen:0,hints:[],wrong:0,jam:0,end:0,vcode:''});
+const fresh=()=>({lang:'ku',snd:true,name:'',seed:0,stage:'welcome',start:0,room:0,pen:0,hints:[],wrong:0,jam:0,end:0,vcode:'',sent:false});
 let S=Object.assign(fresh(),load(PK)||{});
-let HS=Object.assign({ok:false,started:0,board:[],link:DEF},load(HK)||{});if(!HS.link||HS.link.includes('claude.ai'))HS.link=DEF;
+let HS=Object.assign({ok:false,started:0,board:[],gone:[],link:DEF},load(HK)||{});if(!HS.link||HS.link.includes('claude.ai'))HS.link=DEF;
 const P=()=>save(PK,S),HP=()=>save(HK,HS);
 const t=(k,v={})=>{const s=T[S.lang][k]??T.en[k];return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
 const mmss=(s)=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -316,7 +321,7 @@ const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MOD=1n<<30n,MUL=654321901n;
 const md=(x)=>((x%MOD)+MOD)%MOD;
 let INV=MUL;for(let i=0;i<6;i++)INV=md(INV*(2n-md(MUL*INV)));
 const vh=(sec,r)=>H('ruya-win|'+sec+'|'+r)%1000;
-const mkCode=(s)=>{const sec=Math.min(9999,Math.round(s)),r=Math.floor(Math.random()*100);let x=md(BigInt((sec*100+r)*1000+vh(sec,r))*MUL),o='';for(let i=0;i<6;i++){o=AL[Number(x%32n)]+o;x/=32n}return o.slice(0,3)+'-'+o.slice(3)};
+const mkCode=(s)=>{const sec=Math.min(9999,Math.floor(s)),r=Math.floor(Math.random()*100);let x=md(BigInt((sec*100+r)*1000+vh(sec,r))*MUL),o='';for(let i=0;i<6;i++){o=AL[Number(x%32n)]+o;x/=32n}return o.slice(0,3)+'-'+o.slice(3)};
 const norm=(c)=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,'');
 const rdCode=(c)=>{c=norm(c);if(c.length!==6)return null;let x=0n;for(const ch of c){const i=AL.indexOf(ch);if(i<0)return null;x=x*32n+BigInt(i)}const n=md(x*INV);if(n>=1000000000n)return null;const N=Number(n),h=N%1000,q=Math.floor(N/1000),r=q%100,sec=Math.floor(q/100);return vh(sec,r)===h?sec:null};
 
@@ -481,12 +486,36 @@ function bindSimon(){const seq=g().sim,fl=$('#fl'),msg=$('#smsg'),sw=$('#sw');le
     if(n!==seq[idx]){idx=0;dots();msg.textContent=t('wrongFloor');buzz();const e=$('.elev');e.classList.add('bad');ST.push(setTimeout(()=>e.classList.remove('bad'),450));return}
     idx++;dots();if(idx===seq.length){busy=true;msg.textContent=t('open');ST.push(setTimeout(()=>solve(4),500))}})}
 
+/* results travel from each phone to the organizer screen through the free ntfy.sh relay.
+   copies opened outside github.io use a separate test channel */
+const RELAY='https://ntfy.sh/ruya-escape-df2v5admm9yggh'+(location.hostname.endsWith('.github.io')?'':'-test');
+let sendBusy=false,sendNext=0;
+const sendSt=()=>{const e=$('#sendst');if(e){e.textContent=t(S.sent?'sent':'sending');e.classList.toggle('ok',S.sent)}};
+async function sendWin(){
+  if(S.stage!=='win'||S.sent||sendBusy||Date.now()<sendNext||Date.now()-S.end>7200000)return;
+  sendBusy=true;const seed=S.seed,ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);let ok=false;
+  try{ok=(await fetch(RELAY,{method:'POST',body:JSON.stringify({id:H('id|'+seed),code:norm(S.vcode),name:S.name}),signal:ctl.signal})).ok}catch(e){}
+  clearTimeout(tm);sendBusy=false;sendNext=Date.now()+4000+Math.random()*4000;
+  if(ok&&S.seed===seed){S.sent=true;P();sendSt()}}
+
+let ES=null,esLast=0;
+const liveSt=()=>{const e=$('#live');if(!e)return;const on=!!ES&&ES.readyState===1;e.classList.toggle('on',on);e.textContent=t(!HS.started?'notYet':on?'live':'conn')};
+const liveStop=()=>{if(ES){ES.close();ES=null}};
+function liveStart(){liveStop();if(!HS.started){liveSt();return}
+  esLast=Date.now();const es=ES=new EventSource(RELAY+'/sse?since='+Math.floor(HS.started/1000));
+  const alive=()=>{esLast=Date.now();liveSt()};es.onopen=alive;es.addEventListener('keepalive',alive);es.onerror=liveSt;
+  es.onmessage=(m)=>{alive();try{const o=JSON.parse(m.data);addAuto(JSON.parse(o.message),o.time)}catch(e){}};liveSt()}
+function addAuto(d,at){
+  if(!d||!Number.isInteger(d.id)||typeof d.name!=='string')return;const code=norm(d.code),sec=rdCode(code);
+  if(sec==null||HS.gone.includes(d.id)||HS.gone.includes(code)||HS.board.some(x=>x.id===d.id||(!x.id&&x.code===code)))return;
+  HS.board.push({id:d.id,code,sec,at,name:d.name.trim().slice(0,30)||'—'});HP();hBoard(d.id);chime()}
+
 function rWin(){
-  app.innerHTML=`<section class="scr win">${sign('EXIT','Ruya Alsihiya',true)}<h1 class="h">${t('winT')}</h1><p class="lead">${t('winRun')}</p>
+  app.innerHTML=`<section class="scr win">${sign('EXIT','Ruya Alsihiya',true)}<h1 class="h">${t('winT')}</h1><p class="lead">${t('winRun')}</p><p class="sendst" id="sendst" role="status"></p>
   <div class="ticket"><div><small>${t('nameL2')}</small><b dir="auto">${esc(S.name)}</b></div><div><small>${t('time')}</small><b class="ltr big">${mmss(el())}</b></div><div><small>${t('code')}</small><b class="ltr code">${esc(S.vcode)}</b></div><div><small>${t('hintsN')}</small><b class="ltr">${S.hints.length}</b></div><div><small>${t('now')}</small><b class="ltr" id="nowc">${new Date().toLocaleTimeString('en-GB')}</b></div></div>
   <button type="button" class="link" id="org">${t('organizer')}</button>
   <div class="confetti" aria-hidden="true">${Array.from({length:36},(_,k)=>`<i style="left:${(k*37)%100}%;background:${COL[k%5]};animation-delay:${(k%9)*.13}s"></i>`).join('')}</div></section>`;
-  $('#org').onclick=()=>{location.hash='host'}}
+  sendSt();sendWin();$('#org').onclick=()=>{location.hash='host'}}
 
 /* organizer screen for the projector */
 const ask=(m,fn)=>{ov.innerHTML=`<div class="ovc"><p>${m}</p><div class="arow"><button type="button" class="btn" id="y">${t('yes')}</button><button type="button" class="btn ghost" id="n">${t('cancel')}</button></div></div>`;ov.hidden=false;$('#y').onclick=()=>{ov.hidden=true;fn()};$('#n').onclick=()=>{ov.hidden=true}};
@@ -495,31 +524,31 @@ function drawQR(){const q=$('#qr');if(!q)return;if(!HS.link){q.hidden=true;retur
   if(typeof qrcode!=='function'){q.innerHTML=`<p class="sm ltr" style="color:#111">${esc(HS.link)}</p>`;return}
   try{const x=qrcode(0,'M');x.addData(HS.link);x.make();q.innerHTML=x.createSvgTag(6,2)}catch(e){q.innerHTML=`<p class="sm ltr" style="color:#111">${esc(HS.link)}</p>`}}
 function hMain(){const m=$('#hmain');
-  if(!HS.started){m.innerHTML=`<p class="bi" dir="ltr">${T.en.join}</p><p class="bi" dir="rtl">${T.ku.join}</p><div class="qr" id="qr" hidden></div><label for="lk" class="sm">${t('linkL')}</label><input id="lk" class="ltr" value="${esc(HS.link)}" placeholder="https://claude.ai/..." autocomplete="off"><button type="button" class="btn big" id="hs">${t('startBtn')}</button>`;
+  if(!HS.started){m.innerHTML=`<button type="button" class="btn big" id="hs">${t('startBtn')}</button><p class="bi" dir="ltr">${T.en.join}</p><p class="bi" dir="rtl">${T.ku.join}</p><div class="qr" id="qr" hidden></div><label for="lk" class="sm">${t('linkL')}</label><input id="lk" class="ltr" value="${esc(HS.link)}" placeholder="https://claude.ai/..." autocomplete="off">`;
     drawQR();$('#lk').oninput=(e)=>{HS.link=e.target.value.trim();HP();drawQR()};$('#hs').onclick=countdown;return}
   m.innerHTML=`<p class="bi" dir="ltr">${T.en.enterCode}</p><p class="bi" dir="rtl">${T.ku.enterCode}</p><div class="bigcode ltr" id="bc">${startCode(Math.floor(Date.now()/WIN))}</div><div class="hstat"><span>${t('elapsed')}</span><b class="ltr" id="hel">${mmss((Date.now()-HS.started)/1000)}</b></div><div class="qr sm" id="qr" hidden></div><p class="sm">${t('backup')}: <b class="ltr">${BACKUP}</b></p>`;drawQR()}
-function countdown(){let n=3;ov.hidden=false;const step=()=>{if(n===0){ov.hidden=true;HS.started=Date.now();HP();chime();hMain();return}ov.innerHTML=`<div class="cd">${n}</div>`;tone(440,.25,'triangle',.15);n--;setTimeout(step,1000)};step()}
-function hBoard(){const b=$('#board'),L=[...HS.board].sort((x,y)=>x.sec-y.sec);
-  b.innerHTML=L.length?L.map((e,k)=>`<li class="${k<3?'m'+k:''}"><span class="rk">${k+1}</span><span class="nm" dir="auto">${esc(e.name)}</span><b class="ltr">${mmss(e.sec)}</b><button type="button" class="x" data-c="${esc(e.code)}" aria-label="remove">×</button></li>`).join(''):`<li class="empty">${t('emptyB')}</li>`;
-  b.querySelectorAll('.x').forEach(x=>x.onclick=()=>{HS.board=HS.board.filter(e=>e.code!==x.dataset.c);HP();hBoard()})}
+function countdown(){let n=3;ov.hidden=false;const step=()=>{if(n===0){ov.hidden=true;HS.started=Date.now();HP();chime();hMain();liveStart();return}ov.innerHTML=`<div class="cd">${n}</div>`;tone(440,.25,'triangle',.15);n--;setTimeout(step,1000)};step()}
+function hBoard(fresh){const b=$('#board');if(!b)return;const L=[...HS.board].sort((x,y)=>x.sec-y.sec||(x.at||0)-(y.at||0));
+  b.innerHTML=L.length?L.map((e,k)=>`<li class="${k<3?'m'+k:''} ${fresh&&e.id===fresh?'new':''}"><span class="rk">${k+1}</span><span class="nm" dir="auto">${esc(e.name)}</span><b class="ltr">${mmss(e.sec)}</b><button type="button" class="x" data-c="${esc(e.id||e.code)}" aria-label="remove">×</button></li>`).join(''):`<li class="empty">${t('emptyB')}</li>`;
+  b.querySelectorAll('.x').forEach(x=>x.onclick=()=>{HS.board=HS.board.filter(e=>{const k=e.id||e.code,out=String(k)===x.dataset.c;if(out)HS.gone.push(k);return !out});HP();hBoard()})}
 function rHost(){
   if(!HS.ok){app.innerHTML=`<section class="scr"><form class="card hp" id="pf"><h1 class="h">${t('hostT')}</h1><label for="pw" style="margin-top:14px">${t('pass')}</label><div class="nrow"><input id="pw" type="password" autocomplete="off"><button class="btn">${t('enter')}</button></div><p class="err" id="perr" role="alert"></p></form><button type="button" class="link" id="hb2">${t('back')}</button></section>`;
     $('#pf').onsubmit=(e)=>{e.preventDefault();if(H('pw|'+$('#pw').value.trim().toLowerCase())===3759478161){HS.ok=true;HP();render()}else $('#perr').textContent=t('badPass')};
     $('#hb2').onclick=goBack;return}
   app.innerHTML=`<section class="host"><div class="htop">${sign(t('title'),'Ruya Alsihiya · '+t('sub'))}<div class="hbtns"><button type="button" class="lang" id="hl">${S.lang==='ku'?'English':'کوردی'}</button><button type="button" class="lang" id="hb2">${t('back')}</button></div></div>
   <div class="hgrid"><div class="hcard" id="hmain"></div>
-  <div class="hcard"><h2>${t('board')}</h2><ol class="board" id="board"></ol>
-  <form id="af" class="af"><h3>${t('check')}</h3><div class="arow"><input id="vc" class="ltr" placeholder="ABC-DEF" autocomplete="off" aria-label="${t('codeL')}" maxlength="9"><input id="vn" placeholder="${t('nameL2')}" aria-label="${t('nameL2')}" maxlength="30"><button class="btn">${t('add')}</button></div><p class="err" id="verr" role="alert"></p></form></div></div>
+  <div class="hcard"><h2>${t('board')}</h2><p class="live" id="live" role="status"></p><ol class="board" id="board"></ol>
+  <details class="bk"><summary>${t('check')}</summary><form id="af" class="af"><div class="arow"><input id="vc" class="ltr" placeholder="ABC-DEF" autocomplete="off" aria-label="${t('codeL')}" maxlength="9"><input id="vn" placeholder="${t('nameL2')}" aria-label="${t('nameL2')}" maxlength="30"><button class="btn">${t('add')}</button></div></form></details><p class="err" id="verr" role="alert"></p></div></div>
   <div class="hfoot"><button type="button" class="link" id="hnew">${t('resetGame')}</button><button type="button" class="link" id="hdev">${t('resetDev')}</button></div></section>`;
-  hMain();hBoard();
+  hMain();hBoard();liveStart();
   $('#hl').onclick=()=>setLang(S.lang==='ku'?'en':'ku');$('#hb2').onclick=goBack;
   $('#af').onsubmit=(e)=>{e.preventDefault();const code=norm($('#vc').value),sec=rdCode(code),er=$('#verr');
     if(sec==null){er.textContent=t('badV');return}if(HS.board.some(x=>x.code===code)){er.textContent=t('dupV');return}
     HS.board.push({code,sec,name:$('#vn').value.trim()||'—'});HP();er.textContent='';$('#vc').value='';$('#vn').value='';hBoard();chime();$('#vc').focus()};
-  $('#hnew').onclick=()=>ask(t('sure'),()=>{HS.started=0;HS.board=[];HP();render()});
+  $('#hnew').onclick=()=>ask(t('sure'),()=>{HS.started=0;HS.board=[];HS.gone=[];HP();render()});
   $('#hdev').onclick=()=>ask(t('sureDev'),()=>{const l=S.lang;S=fresh();S.lang=l;G=null;P();$('#verr').textContent=t('done')})}
 
-function render(){cancelAnimationFrame(raf);simonStop();kpH=null;applyLang();
+function render(){liveStop();cancelAnimationFrame(raf);simonStop();kpH=null;applyLang();
   const host=location.hash==='#host';document.body.classList.toggle('hostmode',host);app.classList.toggle('wide',host);bar();
   if(host)return rHost();if(S.stage!=='welcome'&&!S.seed)S.stage='welcome';
   ({welcome:rWelcome,wait:rWait,room:rRoom,win:rWin}[S.stage]||rWelcome)()}
@@ -531,6 +560,7 @@ document.addEventListener('keydown',(e)=>{if(!kpH||e.target.tagName==='INPUT')re
 setInterval(()=>{
   if(S.stage==='room'&&location.hash!=='#host'){const c=$('#clock');if(!c.classList.contains('pen'))c.textContent=mmss(el())}
   if(S.jam){if(Date.now()<S.jam)jamMsg();else{S.jam=0;P();const m=$('#msg');if(m)m.textContent=''}}
+  sendWin();if(ES&&(ES.readyState===2?Date.now()-esLast>10000:Date.now()-esLast>120000))liveStart();
   const n=$('#nowc');if(n)n.textContent=new Date().toLocaleTimeString('en-GB');
   if(location.hash==='#host'&&HS.started){const b=$('#bc'),h=$('#hel');if(b)b.textContent=startCode(Math.floor(Date.now()/WIN));if(h)h.textContent=mmss((Date.now()-HS.started)/1000)}},250);
 
