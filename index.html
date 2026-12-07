@@ -2,7 +2,8 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081027">
 <title>Escape the Office</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +22,7 @@ html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 :root[dir=rtl] body{line-height:1.85}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 h1,h2{font-family:var(--d);font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
@@ -107,7 +108,9 @@ input:focus{border-color:var(--exit)}
 </style>
 
 <style>
-.rhead{display:flex;flex-direction:column;gap:2px}
+.rhead{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
+.rhead .tag{grid-column:1}
+.rhead .hbtn{grid-column:2;grid-row:1/3}
 .tag{color:#4bc4c4;font-weight:700;font-size:14px}
 .rhead h1{font-size:clamp(30px,8vw,40px)}
 .inv{display:flex;gap:5px;justify-content:center}
@@ -130,9 +133,11 @@ input:focus{border-color:var(--exit)}
 .keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1124}
 .keys b{font:800 27px/1 var(--num)}
 .keys small{font:700 11px/1 Barlow,sans-serif;color:#aebfd8;letter-spacing:.08em;min-height:11px}
-.hint{display:flex;flex-direction:column;align-items:center;gap:10px}
 .hbtn{background:#0000;border:1px dashed #5f7fb0;color:var(--mute);border-radius:10px;padding:8px 16px;min-height:44px}
-.note{background:var(--sticky);color:#1d1d1d;padding:12px 16px;border-radius:3px;margin:0;transform:rotate(-1deg);box-shadow:0 6px 14px #0008;max-width:420px}
+.hbtn b,.hbtn small{display:block;line-height:1.4;white-space:nowrap}
+.hbtn b{color:var(--ink)}
+.hbtn small{font-size:12px}
+.note{background:var(--sticky);color:#1d1d1d;padding:12px 16px;border-radius:3px;margin:0;transform:rotate(-1deg);box-shadow:0 6px 14px #0008;max-width:420px;align-self:center}
 .note[hidden],.hbtn[hidden]{display:none}
 </style>
 
@@ -161,11 +166,11 @@ input:focus{border-color:var(--exit)}
 .shade{position:absolute;inset:0;background:#03060f;-webkit-mask-image:radial-gradient(circle 66px at var(--x,-300px) var(--y,-300px),#0000 0,#0000 52%,#000 100%);mask-image:radial-gradient(circle 66px at var(--x,-300px) var(--y,-300px),#0000 0,#0000 52%,#000 100%)}
 .drag{position:absolute;inset:auto 0 14px;text-align:center;color:#8aa5c8;font-size:15px;pointer-events:none;margin:0}
 .dark.lit .drag{display:none}
-.elev{margin:18px auto;width:min(250px,74%);background:linear-gradient(135deg,#e3e8e7,#9ea9a7 55%,#d3dad8);border-radius:14px;padding:16px 18px 18px;box-shadow:0 10px 24px #0009,inset 0 0 0 2px #fff6}
+.elev{margin:18px auto;width:min(290px,88%);background:linear-gradient(135deg,#e3e8e7,#9ea9a7 55%,#d3dad8);border-radius:14px;padding:16px 18px 18px;box-shadow:0 10px 24px #0009,inset 0 0 0 2px #fff6}
 .elev.bad{animation:shake .4s}
 .fd{background:#120606;border-radius:6px;height:48px;display:grid;place-items:center;margin-bottom:14px;box-shadow:inset 0 2px 6px #000}
 .fd span{font:800 34px/1 var(--num);color:#ff5a36;text-shadow:0 0 10px #ff5a3699}
-.ebs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;justify-items:center}
+.ebs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;justify-items:center}
 .eb{width:min(68px,100%);aspect-ratio:1;border-radius:50%;border:3px solid #7d8987;background:radial-gradient(circle at 40% 35%,#fbfcfc,#b5bfbd);font:800 27px/1 var(--num);color:#33403d;box-shadow:0 3px 0 #5f6a68;transition:background .1s}
 .eb.on{background:radial-gradient(circle at 40% 35%,#fff8dc,#ffc43d);color:#4a3500;box-shadow:0 0 22px #ffc43d,0 3px 0 #a07a10;border-color:#ffe08a}
 .sp{display:flex;gap:6px;justify-content:center;margin-top:14px}
@@ -315,6 +320,76 @@ body:has(.intro:not([hidden])){overflow:hidden}
 .lt{animation:ifade 1.2s 1.8s backwards}
 </style>
 
+<style>
+/* phones: the puzzle fits on one screen and the number pad stays at the bottom, under the thumb */
+@media (max-width:600px){
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.bar{padding:6px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));padding-top:max(6px,env(safe-area-inset-top));width:100%}
+main{flex:1;display:flex;flex-direction:column;width:100%;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+.scr{flex:1;gap:10px}
+:root[dir=rtl] body{line-height:1.7}
+.lead,.story{font-size:16px}
+/* first page */
+body:has(.first) .bar{display:none}
+.plate.lg{padding:10px 16px}.plate.lg .logo{width:min(210px,56vw)}
+.first .hall{aspect-ratio:3.2/1}
+.sign.big{padding:10px 12px;gap:10px}.sign.big .sr{width:54px;height:42px}.sign.big b{font-size:clamp(21px,6.6vw,30px);line-height:1.3}
+.sign .sa{width:24px;height:24px}
+.over{margin-top:-40px}
+.lb{min-height:46px}
+.card{padding:12px 14px}.card label{margin-bottom:6px}
+.err{margin-top:4px}.err:empty{display:none}
+.nrow{flex-wrap:nowrap}.nrow input{flex:1 1 0}.nrow .btn{flex:none;padding-inline:16px}
+.h{font-size:clamp(24px,7vw,32px);line-height:1.35}
+/* rooms */
+.rhead h1{font-size:clamp(23px,6.8vw,30px);line-height:1.3}
+.tag{line-height:1.3}
+.hbtn{padding:2px 14px;font-size:14px;min-height:44px}
+.story{line-height:1.5}:root[dir=rtl] .story{font-size:15px;line-height:1.65}
+.scr:not(.rm6)>.inv{display:none}
+.inv svg{width:24px}
+.shelf{padding:10px 10px 14px}.rx{padding:8px 14px 4px}.rxh{padding-bottom:4px}.rxh b{font-size:24px}.eq{padding:5px 0}.eq:last-of-type{border:0}.eq b{font-size:26px}.sg{display:none}
+.mroom{padding:12px 12px 20px;gap:12px}.clks{gap:6px 10px}.clks svg{width:min(100%,84px)}.clks figcaption{font-size:14px;line-height:1.4}.clks figure{gap:2px}.calln{padding:10px}.calln ol{gap:4px;margin-top:5px}
+.safe{margin:0;border:0;border-radius:0;padding:14px 12px 16px;gap:12px}.srw{gap:12px}.dial{width:50px;height:50px}.dial i{width:34px;height:34px}.clues{max-width:none;padding:9px 12px 11px}.clues ul,[dir=rtl] .clues ul{font-size:15.5px;line-height:1.5;gap:4px;margin-top:4px}
+.elev{margin:12px auto;padding:12px 16px 14px}.fd{height:42px;margin-bottom:12px}.ebs{gap:12px}.sp{margin-top:12px}
+.note{padding:9px 14px}
+/* number pad */
+.kp,.srow{gap:7px}
+.kp .msg,.srow .msg{order:-1;min-height:0;line-height:1.5}
+.srow .btn{width:100%}
+.slots i{width:40px;height:38px;font-size:26px}
+.keys{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px}
+.keys button{min-height:46px;gap:1px;user-select:none;-webkit-user-select:none}
+.keys b{font-size:24px}.keys small:empty{display:none}
+.keys [data-k=del]{grid-area:1/4}.keys [data-k=clr]{grid-area:2/4}.keys [data-k="0"]{grid-area:3/4}
+#play{margin:auto -14px calc(-14px - env(safe-area-inset-bottom));padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:#081027;border-top:1px solid var(--line)}
+.note{scroll-margin-bottom:235px}
+/* last page */
+.ticket div{padding:7px 0}.ticket .big{font-size:34px}.ticket .code{font-size:30px}
+.win .sign{display:none}
+.win .h{text-align:center}.win .lead,.win .sendst{text-align:center}
+/* organizer page opened on a phone */
+.hcard{padding:14px}.board li{font-size:18px;padding:8px 10px}
+}
+@media (max-width:600px) and (max-height:720px){
+.srw{display:none}.safe{padding:6px}.clues{transform:none;padding:8px 10px 10px}
+.mroom{padding:9px 12px 16px}.clks{gap:3px 10px}.clks svg{width:min(100%,74px)}
+}
+@media (max-width:380px){[dir=rtl] .clues ul{font-size:14.5px}.kc i{margin-inline:1px 4px}}
+/* small phones, or when the browser's own bars take a lot of room */
+@media (max-width:600px) and (max-height:600px){
+.bar{padding-block:3px}.scr{gap:7px}main{padding-top:6px}
+.keys button{min-height:42px}.slots i{height:34px}
+.rhead h1{font-size:22px}.hbtn{min-height:40px}
+.rm1 .scene>svg{height:176px}.rm4 .dark{max-width:272px;margin:auto}
+.rxh,.clues>b{display:none}.clues ul{margin:0}.eq{padding:4px 0}
+.clks svg{width:min(100%,60px)}.clks figcaption{font-size:13px}.calln{padding:6px 10px;line-height:1.35;font-size:13px}.calln ol{font-size:15px;gap:2px}
+.eb{width:56px}.ebs{gap:8px}
+.first .hall{display:none}.first .over{margin:0}
+}
+@media (max-width:600px) and (min-height:500px){#play{position:sticky;bottom:0;z-index:3}}
+</style>
+
 <main id="app"></main>
 <div class="intro" id="intro" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="ov" id="ov" hidden></div>
@@ -336,20 +411,20 @@ hi:'Hi {n}!',waitT:'Waiting for the start',waitP:'Type the 4-digit start code fr
 roomOf:'Lock {n} of 6',rooms:['Reception','Pharmacy','Meeting room','Lab','Elevator',"Manager's office"],
 r0:'The reception door has a number lock. The receptionist left a note stuck on the glass.',
 h0:"Each letter sits on one of the lock's buttons, like an old phone. Type the button for each letter.",
-r1:'The pharmacist left a prescription on the counter. Work out what each pill is worth to find the code.',
+r1:'Work out what each pill on the prescription is worth, then find the code.',
 h1:'Solve the lines from top to bottom. Careful: × is done before +.',
-r2:'The power cut stopped the four clocks in the meeting room. The note on the wall says which city to call first. Type the hour on each clock in that order.',
+r2:'The power cut stopped the clocks. Type the hour on each clock, in the order on the note.',
 h2:'The short hand shows the hour. The first number is {c}: {d}.',
 cities:['Erbil','London','Dubai','Tokyo'],callN:'Call in this order',
-r3:'The lab is pitch dark. Drag your finger across the wall to shine your flashlight and find the code.',
+r3:'The lab is pitch dark. Drag your finger across the wall to light it up and find the code.',
 h3:'Only numbers with dots under them count. 1 dot is the first digit, 2 dots the second, and so on.',
 r4:'The elevator only moves if you copy its pattern. Watch the buttons light up, then press them in the same order.',
 h4:'The pattern starts with {s}.',
-r5:"The exit key is inside the manager's safe. Use the note to work out which key goes in each keyhole. Then type the key numbers in order, from keyhole 1 to 5.",
+r5:'Use the note to work out the order of the keys. Then type their numbers in that order.',
 h5:'Keyhole {n} is {c}, and that key shows {d}.',
 clueT:'Which key goes where?',clue:{F:'{a} goes first.',L:'{a} goes last.',M:'{a} goes in the middle.',A:'{a} goes right after {b}.',B:'{a} goes right before {b}.',S:'{a} goes somewhere before {b}.'},
 dragHere:'Drag your finger here',watch:'Watch the pattern',watching:'Watch carefully…',yourTurn:'Your turn: press the same floors.',wrongFloor:'Wrong floor! Watch again and retry.',
-hint:'Hint (+60 s)',jam:'Lock jammed. Wait {s} s',wrong:'Wrong code',open:'Lock open!',found:'You found the {c} key. Remember its number.',next:'Next room',
+hint:'Hint',hintP:'+60 seconds',jam:'Lock jammed. Wait {s} s',wrong:'Wrong code',open:'Lock open!',found:'You found the {c} key. Remember its number.',next:'Next room',
 colors:['red','yellow','green','blue','purple'],keys:'Your keys',
 winT:'You escaped!',winRun:'Look at the big screen to see your place.',sending:'Sending your time to the big screen… keep this page open.',sent:'Your time was sent to the big screen.',live:'Live: players appear here automatically, fastest first.',conn:'Connecting…',notYet:'Players appear here automatically after you start the game.',endBtn:'End game and show the winner',sureEnd:'End the game and show the winner? New results will stop.',winner:'Winner',over:'Game over: final results.',noWin:'No one escaped this time.',resume:'Continue the game',time:'Escape time',code:'Victory code',hintsN:'Hints used',now:'Time now',organizer:'Organizer',
 hostT:'Organizer screen',pass:'Organizer password',enter:'Open',badPass:'Wrong password',startBtn:'Start the game',elapsed:'Game time',backup:'Backup code if a phone rejects the start code',linkL:'Paste the game link to show a QR code for phones',check:'Backup: add a player whose phone lost internet',codeL:'Victory code',add:'Add',badV:'That is not a valid victory code.',dupV:'This code is already on the board.',board:'Leaderboard',emptyB:'No one has escaped yet.',resetGame:'New game (clear board)',resetDev:'Reset the game on this phone',sure:'Clear the leaderboard and stop the game?',sureDev:'Reset the game on this phone?',done:'Done. This phone is ready for a new player.',yes:'Yes',cancel:'Cancel',back:'Back to the game',
@@ -364,20 +439,20 @@ hi:'سڵاو {n}!',waitT:'چاوەڕوانی دەستپێکردن',waitP:'کۆد
 roomOf:'قفڵی {n} لە 6',rooms:['پێشوازی','دەرمانخانە','ژووری کۆبوونەوە','تاقیگە','ئاسانسۆر','ژووری بەڕێوەبەر'],
 r0:'دەرگای پێشوازی قفڵێکی ژمارەیی پێوەیە. پێشوازیکار تێبینییەکی بە شووشەکەوە نووساندووە.',
 h0:'هەر پیتێک لەسەر یەکێک لە دوگمەکانی قفڵەکەیە، وەک تەلەفۆنی کۆن. ژمارەی دوگمەی هەر پیتێک بنووسە.',
-r1:'دەرمانساز ڕەچەتەیەکی لەسەر مێزەکە بەجێهێشتووە. بزانە هەر حەبێک بەرامبەر چەندە، بۆ ئەوەی کۆدەکە بدۆزیتەوە.',
+r1:'بزانە هەر حەبێکی ناو ڕەچەتەکە بەرامبەر چەندە، بۆ ئەوەی کۆدەکە بدۆزیتەوە.',
 h1:'دێڕەکان لە سەرەوە بۆ خوارەوە چارەسەر بکە. ئاگاداربە: لێکدان (×) پێش کۆکردنەوە (+) دەکرێت.',
-r2:'کاتێک کارەبا بڕا، هەر چوار کاتژمێرەکەی ژووری کۆبوونەوە وەستان. تێبینییەکەی سەر دیوارەکە دەڵێت سەرەتا پەیوەندی بە کام شارەوە بکەیت. کاتژمێری هەر شارێک بەو ڕیزە بنووسە.',
+r2:'بە بڕانی کارەبا کاتژمێرەکان وەستان. کاتژمێری هەر شارێک بەو ڕیزە بنووسە کە لەسەر تێبینییەکەیە.',
 h2:'میلە کورتەکە کاتژمێرەکە پیشان دەدات. ژمارەی یەکەم {c}: {d}.',
 cities:['هەولێر','لەندەن','دوبەی','تۆکیۆ'],callN:'بەم ڕیزە پەیوەندی بکە',
-r3:'تاقیگەکە زۆر تاریکە. پەنجەت بەسەر دیوارەکەدا ڕابکێشە بۆ ئەوەی چرا دەستییەکەت دیوارەکە ڕووناک بکاتەوە و کۆدەکە بدۆزیتەوە.',
+r3:'تاقیگەکە زۆر تاریکە. پەنجەت بەسەر دیوارەکەدا ڕابکێشە بۆ ئەوەی کۆدەکە بدۆزیتەوە.',
 h3:'تەنها ئەو ژمارانە حیساب دەکرێن کە خاڵیان لەژێرە. یەک خاڵ ژمارەی یەکەمە، دوو خاڵ ژمارەی دووەم، هتد.',
 r4:'ئاسانسۆرەکە تەنها ئەو کاتە دەجووڵێت کە نەخشەکەی دووبارە بکەیتەوە. سەیری داگیرسانی دوگمەکان بکە، پاشان بە هەمان ڕیز دایانبگرە.',
 h4:'نەخشەکە بەمانە دەست پێدەکات: {s}',
-r5:'کلیلی دەرچوون لەناو سندوقی بەڕێوەبەردایە. بەپێی تێبینییەکە بزانە هەر کونێک هی کام کلیلە. پاشان ژمارەی کلیلەکان بە ڕیزی کونەکان (١ تا ٥) بنووسە.',
+r5:'بەپێی تێبینییەکە ڕیزی کلیلەکان بدۆزەرەوە، پاشان ژمارەکانیان بەو ڕیزە بنووسە.',
 h5:'کونی {n} {c}ە، کلیلەکەی ژمارە {d}ی لەسەرە.',
-clueT:'هەر کلیلێک بۆ کام کونە؟',clue:{F:'کلیلی {a} لە سەرەتادایە.',L:'کلیلی {a} لە کۆتاییدایە.',M:'کلیلی {a} لە ناوەڕاستدایە.',A:'کلیلی {a} ڕاستەوخۆ دوای کلیلی {b} دێت.',B:'کلیلی {a} ڕاستەوخۆ پێش کلیلی {b} دێت.',S:'کلیلی {a} لە شوێنێکدا پێش کلیلی {b} دێت.'},
+clueT:'هەر کلیلێک بۆ کام کونە؟',clue:{F:'کلیلی {a} لە سەرەتادایە.',L:'کلیلی {a} لە کۆتاییدایە.',M:'کلیلی {a} لە ناوەڕاستدایە.',A:'کلیلی {a} ڕاستەوخۆ دوای {b} دێت.',B:'کلیلی {a} ڕاستەوخۆ پێش {b} دێت.',S:'کلیلی {a} لە شوێنێکدا پێش {b} دێت.'},
 dragHere:'پەنجەت لێرە ڕابکێشە',watch:'سەیری نەخشەکە بکە',watching:'بە وردی سەیر بکە…',yourTurn:'نۆرەی تۆیە: هەمان نهۆمەکان دابگرە.',wrongFloor:'نهۆمی هەڵە! دووبارە سەیر بکە و هەوڵ بدەرەوە.',
-hint:'یارمەتی (٦٠ چرکە سزا)',jam:'قفڵەکە گیرا. {s} چرکە چاوەڕێ بکە',wrong:'کۆدی هەڵە',open:'قفڵەکە کرایەوە!',found:'کلیلی {c}ت دۆزییەوە. ژمارەکەی لەبیر بێت.',next:'ژووری داهاتوو',
+hint:'یارمەتی',hintP:'٦٠ چرکە سزا',jam:'قفڵەکە گیرا. {s} چرکە چاوەڕێ بکە',wrong:'کۆدی هەڵە',open:'قفڵەکە کرایەوە!',found:'کلیلی {c}ت دۆزییەوە. ژمارەکەی لەبیر بێت.',next:'ژووری داهاتوو',
 colors:['سوور','زەرد','سەوز','شین','مۆر'],keys:'کلیلەکانت',
 winT:'دەرباز بوویت!',winRun:'سەیری شاشە گەورەکە بکە بۆ ئەوەی ڕیزبەندیی خۆت ببینیت.',sending:'کاتەکەت دەنێردرێت بۆ شاشە گەورەکە… ئەم پەڕەیە دامەخە.',sent:'کاتەکەت نێردرا بۆ شاشە گەورەکە.',live:'ڕاستەوخۆ: یاریزانەکان خۆکارانە لێرە دەردەکەون، خێراترین لە سەرەوە.',conn:'پەیوەندی دەکرێت…',notYet:'دوای دەستپێکردنی یاری، یاریزانەکان خۆکارانە لێرە دەردەکەون.',endBtn:'کۆتاییهێنان بە یاری و پیشاندانی براوە',sureEnd:'یارییەکە کۆتایی پێبهێنرێت و براوەکە پیشان بدرێت؟ ئەنجامی نوێ وەرناگیرێت.',winner:'براوە',over:'یاری کۆتایی هات: ئەنجامی کۆتایی.',noWin:'ئەمجارە کەس دەرباز نەبوو.',resume:'بەردەوامبوون لە یاری',time:'کاتی دەربازبوون',code:'کۆدی سەرکەوتن',hintsN:'یارمەتی بەکارهاتوو',now:'کاتی ئێستا',organizer:'ڕێکخەر',
 hostT:'شاشەی ڕێکخەر',pass:'وشەی نهێنی ڕێکخەر',enter:'کردنەوە',badPass:'وشەی نهێنی هەڵەیە',startBtn:'دەستپێکردنی یاری',elapsed:'کاتی یاری',backup:'کۆدی یەدەگ ئەگەر مۆبایلێک کۆدی دەستپێکردنی قبووڵ نەکرد',linkL:'لینکی یارییەکە لێرە دابنێ بۆ پیشاندانی QR بۆ مۆبایلەکان',check:'یەدەگ: زیادکردنی یاریزانێک کە ئینتەرنێتی مۆبایلەکەی پچڕاوە',codeL:'کۆدی سەرکەوتن',add:'زیادکردن',badV:'ئەمە کۆدی سەرکەوتنی دروست نییە.',dupV:'ئەم کۆدە پێشتر زیادکراوە.',board:'ڕیزبەندی براوەکان',emptyB:'هێشتا کەس دەرباز نەبووە.',resetGame:'یاری نوێ (سڕینەوەی ڕیزبەندی)',resetDev:'سڕینەوەی یاری لەسەر ئەم مۆبایلە',sure:'ڕیزبەندییەکە بسڕدرێتەوە و یارییەکە ڕابگیرێت؟',sureDev:'یارییەکە لەسەر ئەم مۆبایلە بسڕدرێتەوە؟',done:'تەواو. ئەم مۆبایلە ئامادەیە بۆ یاریزانێکی نوێ.',yes:'بەڵێ',cancel:'پاشگەزبوونەوە',back:'گەڕانەوە بۆ یاری',
@@ -522,18 +597,18 @@ function intro(k=0){
   iv.onkeydown=(e)=>{if(e.key==='Escape')introEnd();else if(!last&&(e.key==='ArrowRight'||e.key==='ArrowLeft'||((e.key==='Enter'||e.key===' ')&&e.target===iv))){e.preventDefault();intro(k+1)}}}
 
 function rWelcome(){
-  app.innerHTML=`<section class="scr"><div class="plate lg"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div>
+  app.innerHTML=`<section class="scr first"><div class="plate lg"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div>
   <svg class="hall" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="glow" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#0b878f" stop-opacity=".6"/><stop offset="1" stop-color="#0b878f" stop-opacity="0"/></radialGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14305c"/><stop offset="1" stop-color="#0a1330"/></linearGradient></defs>
   <rect width="400" height="200" fill="#060b1c"/><path d="M0 0 160 62v86L0 200z" fill="#0f1d40"/><path d="M400 0 240 62v86l160 52z" fill="#0c1836"/><path d="M0 200 160 148h80l160 52z" fill="url(#fl)"/><path d="M0 0 160 62h80L400 0z" fill="#040816"/>
   <path d="M40 40 92 58v78l-52 20z" fill="#14264e"/><path d="M360 40l-52 18v78l52 20z" fill="#12244a"/><rect x="160" y="62" width="80" height="86" fill="#081230"/>
   <rect x="100" y="10" width="200" height="170" fill="url(#glow)"/><rect x="178" y="84" width="44" height="64" fill="#182c58" stroke="#32508a" stroke-width="2"/><rect x="183" y="68" width="34" height="11" rx="1" fill="#0b878f"/><path d="M188 74h12" stroke="#fff" stroke-width="2"/>
   ${[0,1,2,3,4,5].map(k=>`<g transform="translate(${193+(k%2)*14} ${93+Math.floor(k/2)*17})"><path d="M-3 0v-3a3 3 0 0 1 6 0v3" stroke="#c9d2d0" fill="none" stroke-width="1.6"/><rect x="-4.5" y="0" width="9" height="7" rx="1" fill="#c9d2d0"/></g>`).join('')}
   <ellipse cx="200" cy="162" rx="70" ry="7" fill="#0b878f" opacity=".16"/></svg>
-  ${sign(t('title'),'Ruya Al-Sihiya · '+t(TEST?'testT':'sub'),true,'over')}
+  ${sign(t('title'),t(TEST?'testT':'sub'),true,'over')}
   <div class="langs"><button type="button" class="lb ${S.lang==='ku'?'on':''}" data-l="ku">کوردی</button><button type="button" class="lb ${S.lang==='en'?'on':''}" data-l="en">English</button></div>
   <p class="lead">${t('intro')}</p>
+  <form class="card" id="nf"><label for="nm">${t('nameL')}</label><div class="nrow"><input id="nm" maxlength="30" enterkeyhint="go" autocomplete="off" placeholder="${esc(t('nameP'))}" value="${esc(S.name)}"><button class="btn">${t(TEST?'testGo':'ready')}</button></div><p class="err" id="err" role="alert"></p></form>
   <ul class="rules">${t('rules').slice(TEST?1:0).map(x=>`<li>${x}</li>`).join('')}</ul>
-  <form class="card" id="nf"><label for="nm">${t('nameL')}</label><div class="nrow"><input id="nm" maxlength="30" autocomplete="off" placeholder="${esc(t('nameP'))}" value="${esc(S.name)}"><button class="btn">${t(TEST?'testGo':'ready')}</button></div><p class="err" id="err" role="alert"></p></form>
   <button type="button" class="link" id="ire">${t('introRe')}</button><button type="button" class="link" id="org">${t('organizer')}</button></section>`;
   $('#ire').onclick=()=>intro();if(!introSeen&&iv.hidden)intro();
   document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
@@ -578,7 +653,7 @@ const SC=[
   <g fill="#3b4644"><rect x="358" y="160" width="10" height="54"/><rect x="340" y="206" width="44" height="8" rx="2"/><rect x="352" y="146" width="18" height="18" rx="3" transform="rotate(-20 361 155)"/><rect x="344" y="184" width="30" height="5"/></g>
   <g fill="#9fb7bd"><rect x="120" y="190" width="6" height="24" rx="3"/><rect x="132" y="186" width="6" height="28" rx="3"/><rect x="144" y="192" width="6" height="22" rx="3"/><rect x="112" y="204" width="46" height="5"/></g>${st}</svg>
   <div class="shade"></div><p class="drag">${t('dragHere')}</p></div>`},
- ()=>`<div class="elev ltr"><div class="fd"><span id="fl">G</span></div><div class="ebs">${[5,6,3,4,1,2].map(n=>`<button type="button" class="eb" data-f="${n}">${n}</button>`).join('')}</div><div class="sp" id="sp">${'<i></i>'.repeat(7)}</div></div>`,
+ ()=>`<div class="elev ltr"><div class="fd"><span id="fl">G</span></div><div class="ebs">${[4,5,6,1,2,3].map(n=>`<button type="button" class="eb" data-f="${n}">${n}</button>`).join('')}</div><div class="sp" id="sp">${'<i></i>'.repeat(7)}</div></div>`,
  (G)=>{const kc=(k)=>k==null?'':`<b class="kc"><i style="background:${COL[k]}"></i>${t('colors')[k]}</b>`;
   return `<div class="safe"><div class="srw ltr"><div class="dial" aria-hidden="true"><i></i></div><div class="holes">${[1,2,3,4,5].map(p=>`<div class="hole"><i></i><small>${p}</small></div>`).join('')}</div></div><div class="clues"><b>${t('clueT')}</b><ul>${G.clues.map(([k,a,b])=>`<li>${t('clue')[k].replace('{a}',kc(a)).replace('{b}',kc(b))}</li>`).join('')}</ul></div></div>`}];
 
@@ -587,13 +662,12 @@ const hintText=(i)=>{const G=g();return i===2?t('h2',{c:t('cities')[G.call[0]],d
 const flashPen=()=>{const c=$('#clock');c.classList.add('pen');c.textContent=mmss(el());setTimeout(()=>c.classList.remove('pen'),1400)};
 
 function rRoom(){const i=S.room,G=g(),used=S.hints.includes(i);
-  app.innerHTML=`<section class="scr"><div class="rhead"><span class="tag">${t('roomOf',{n:i+1})}</span><h1>${t('rooms')[i]}</h1></div>${inv()}
-  <div class="scene">${SC[i](G)}</div><p class="story">${t('r'+i)}</p>
-  <div id="play">${i===4?`<div class="srow"><button type="button" class="btn" id="sw">${t('watch')}</button><p class="msg" id="smsg" role="status"></p></div>`:keypad(G.ans[i].length)}</div>
-  <div class="hint"><button type="button" class="hbtn" id="hb" ${used?'hidden':''}>${t('hint')}</button><p class="note" id="ht" ${used?'':'hidden'}>${hintText(i)}</p></div></section>`;
+  app.innerHTML=`<section class="scr rm${i+1}"><div class="rhead"><span class="tag">${t('roomOf',{n:i+1})}</span><h1>${t('rooms')[i]}</h1><button type="button" class="hbtn" id="hb" ${used?'hidden':''}><b>${t('hint')}</b><small>${t('hintP')}</small></button></div>${inv()}
+  <p class="story">${t('r'+i)}</p><div class="scene">${SC[i](G)}</div><p class="note" id="ht" ${used?'':'hidden'}>${hintText(i)}</p>
+  <div id="play">${i===4?`<div class="srow"><button type="button" class="btn" id="sw">${t('watch')}</button><p class="msg" id="smsg" role="status"></p></div>`:keypad(G.ans[i].length)}</div></section>`;
   if(i===4)bindSimon();else bindKp(G.ans[i].length,(c)=>{if(c!==G.ans[i])return false;setTimeout(()=>solve(i),380);return true});
   if(i===3)bindDark();
-  $('#hb').onclick=()=>{if(!S.hints.includes(i)){S.hints.push(i);S.pen+=60;P();flashPen()}$('#hb').hidden=true;$('#ht').hidden=false}}
+  $('#hb').onclick=()=>{if(!S.hints.includes(i)){S.hints.push(i);S.pen+=60;P();flashPen()}$('#hb').hidden=true;$('#ht').hidden=false;$('#ht').scrollIntoView({block:'nearest'})}}
 
 function solve(i){simonStop();kpH=null;chime();
   if(i===5){S.end=Date.now();S.room=6;S.stage='win';S.vcode=mkCode(el());P();return render()}
@@ -602,7 +676,7 @@ function solve(i){simonStop();kpH=null;chime();
   ov.hidden=false;$('#nx').focus();$('#nx').onclick=()=>{ov.hidden=true;render();scrollTo(0,0)}}
 
 /* dark lab: a flashlight that follows the finger (lifted above it on touch screens) */
-function bindDark(){const d=$('#dark');const mv=(e)=>{const b=d.getBoundingClientRect(),off=e.pointerType==='touch'?64:0;
+function bindDark(){const d=$('#dark');const mv=(e)=>{const b=d.getBoundingClientRect(),off=e.pointerType==='touch'?Math.min(64,b.height*.22):0;
   d.style.setProperty('--x',(e.clientX-b.left)+'px');d.style.setProperty('--y',(e.clientY-b.top-off)+'px');d.classList.add('lit')};
   d.addEventListener('pointermove',mv);d.addEventListener('pointerdown',mv)}
 
