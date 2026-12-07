@@ -328,7 +328,7 @@ const FQ=[262,294,330,349,392,440];
 const T={
 en:{title:'Escape the Office',
 introC:[['presents',''],['The meeting is over.','The power is out. So who is still inside?'],['Every door locked itself.','6 rooms. 6 locks. One way out.'],['Every room hides a secret.','Some secrets only show in the dark.'],['Find 5 keys.',"Remember their numbers. The manager's safe will ask for them."],['The fastest one out wins the prize.','Trust no one: their codes will not open your doors.']],
-skip:'Skip',introGo:'Enter the office',introRe:'Watch the intro again',sub:'Annual meeting game',
+skip:'Skip',testT:'Test game',testGo:'Start the test',testEnd:'This was a test game. Send a screenshot of this page to the organizer.',again:'Play again',introGo:'Enter the office',introRe:'Watch the intro again',sub:'Annual meeting game',
 intro:'It is late after the annual meeting. The power cuts out and every door in the office locks itself. Open 6 locks and reach the exit first to win the prize.',
 rules:['Everyone starts together when the organizer shows the start code on the big screen.','Every player gets different codes, so copying your neighbour will not work.','A hint costs 60 seconds on your time.'],
 nameL:'Your name',nameL2:'Name',nameP:'e.g. Sara Ahmed',ready:"I'm ready",needName:'Write your name first.',
@@ -356,7 +356,7 @@ hostT:'Organizer screen',pass:'Organizer password',enter:'Open',badPass:'Wrong p
 join:'Open the game link on your phone, pick a language and write your name.',enterCode:'Type this start code on your phone'},
 ku:{title:'لە ئۆفیس دەرباز بە',
 introC:[['پێشکەشی دەکات',''],['کۆبوونەوەکە تەواو بوو.','کارەبا بڕاوە. ئەی کێ هێشتا لە ژوورەوەیە؟'],['هەموو دەرگاکان خۆیان داخست.','٦ ژوور. ٦ قفڵ. تەنها یەک ڕێگای دەرچوون.'],['هەر ژوورێک نهێنییەکی تێدایە.','هەندێک نهێنی تەنها لە تاریکیدا دەردەکەون.'],['٥ کلیل بدۆزەرەوە.','ژمارەکانیان لەبیر بێت. سندوقی بەڕێوەبەر داوایان دەکات.'],['خێراترین کەس خەڵاتەکە دەباتەوە.','متمانە بە کەس مەکە: کۆدی ئەوان دەرگای تۆ ناکاتەوە.']],
-skip:'تێپەڕاندن',introGo:'بچۆ ژوورەوە',introRe:'دووبارە ئینترۆکە ببینە',sub:'یاری کۆبوونەوەی ساڵانە',
+skip:'تێپەڕاندن',testT:'یاری تاقیکردنەوە',testGo:'دەستپێکردنی تاقیکردنەوە',testEnd:'ئەمە یاری تاقیکردنەوە بوو. وێنەی ئەم پەڕەیە بۆ ڕێکخەر بنێرە.',again:'دووبارە یاری بکە',introGo:'بچۆ ژوورەوە',introRe:'دووبارە ئینترۆکە ببینە',sub:'یاری کۆبوونەوەی ساڵانە',
 intro:'درەنگانی شەوە، دوای کۆبوونەوەی ساڵانە. کارەبا دەبڕێت و هەموو دەرگاکانی ئۆفیس خۆیان دادەخەن. ٦ قفڵ بکەرەوە و یەکەم کەس بە کە دەگاتە دەرگای دەرچوون، بۆ ئەوەی خەڵاتەکە ببەیتەوە.',
 rules:['هەمووان پێکەوە دەست پێدەکەن کاتێک ڕێکخەر کۆدی دەستپێکردن لەسەر شاشە گەورەکە پیشان دەدات.','کۆدەکانی هەر یاریزانێک جیاوازن، بۆیە کۆپیکردن لە هاوڕێکەت سوودی نییە.','هەر یارمەتییەک ٦٠ چرکە دەخاتە سەر کاتەکەت.'],
 nameL:'ناوت',nameL2:'ناو',nameP:'بۆ نموونە: سارا ئەحمەد',ready:'ئامادەم',needName:'سەرەتا ناوت بنووسە.',
@@ -389,7 +389,9 @@ const H=(s)=>{let h=2166136261>>>0;for(const c of s){h^=c.codePointAt(0);h=Math.
 const rng=(a)=>()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
 const load=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const PK='ruya-escape-v1',HK='ruya-escape-host-v1';
+/* opening the link with ?test gives a practice game: no start code, its own saved progress, its own leaderboard */
+const TEST=new URLSearchParams(location.search).has('test'),TK=TEST?'-try':'';
+const PK='ruya-escape-v1'+TK,HK='ruya-escape-host-v1'+TK;
 const DEF=location.href.split('#')[0];
 const fresh=()=>({lang:'ku',name:'',seed:0,stage:'welcome',start:0,room:0,pen:0,hints:[],wrong:0,jam:0,end:0,vcode:'',sent:false});
 let S=Object.assign(fresh(),load(PK)||{});
@@ -468,7 +470,7 @@ function bindKp(len,check){let buf='';const sl=$('#slots'),msg=$('#msg');
   document.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>kpH(b.dataset.k))}
 
 /* opening intro: plays once per visit before the first page; tap = next, Skip = straight to the game */
-const iv=$('#intro'),IK='ruya-escape-intro',IT=[4300,6600,5600,7600,5600,0];
+const iv=$('#intro'),IK='ruya-escape-intro'+TK,IT=[4300,6600,5600,7600,5600,0];
 let introSeen=false,iT=[];try{introSeen=!!sessionStorage.getItem(IK)}catch(e){}
 const introMark=(v)=>{introSeen=v;try{v?sessionStorage.setItem(IK,'1'):sessionStorage.removeItem(IK)}catch(e){}};
 const introStop=()=>{iT.forEach(clearTimeout);iT=[];iv.hidden=true;iv.innerHTML='';app.inert=$('#bar').inert=false};
@@ -527,21 +529,22 @@ function rWelcome(){
   <rect x="100" y="10" width="200" height="170" fill="url(#glow)"/><rect x="178" y="84" width="44" height="64" fill="#182c58" stroke="#32508a" stroke-width="2"/><rect x="183" y="68" width="34" height="11" rx="1" fill="#0b878f"/><path d="M188 74h12" stroke="#fff" stroke-width="2"/>
   ${[0,1,2,3,4,5].map(k=>`<g transform="translate(${193+(k%2)*14} ${93+Math.floor(k/2)*17})"><path d="M-3 0v-3a3 3 0 0 1 6 0v3" stroke="#c9d2d0" fill="none" stroke-width="1.6"/><rect x="-4.5" y="0" width="9" height="7" rx="1" fill="#c9d2d0"/></g>`).join('')}
   <ellipse cx="200" cy="162" rx="70" ry="7" fill="#0b878f" opacity=".16"/></svg>
-  ${sign(t('title'),'Ruya Al-Sihiya · '+t('sub'),true,'over')}
+  ${sign(t('title'),'Ruya Al-Sihiya · '+t(TEST?'testT':'sub'),true,'over')}
   <div class="langs"><button type="button" class="lb ${S.lang==='ku'?'on':''}" data-l="ku">کوردی</button><button type="button" class="lb ${S.lang==='en'?'on':''}" data-l="en">English</button></div>
   <p class="lead">${t('intro')}</p>
-  <ul class="rules">${t('rules').map(x=>`<li>${x}</li>`).join('')}</ul>
-  <form class="card" id="nf"><label for="nm">${t('nameL')}</label><div class="nrow"><input id="nm" maxlength="30" autocomplete="off" placeholder="${esc(t('nameP'))}" value="${esc(S.name)}"><button class="btn">${t('ready')}</button></div><p class="err" id="err" role="alert"></p></form>
+  <ul class="rules">${t('rules').slice(TEST?1:0).map(x=>`<li>${x}</li>`).join('')}</ul>
+  <form class="card" id="nf"><label for="nm">${t('nameL')}</label><div class="nrow"><input id="nm" maxlength="30" autocomplete="off" placeholder="${esc(t('nameP'))}" value="${esc(S.name)}"><button class="btn">${t(TEST?'testGo':'ready')}</button></div><p class="err" id="err" role="alert"></p></form>
   <button type="button" class="link" id="ire">${t('introRe')}</button><button type="button" class="link" id="org">${t('organizer')}</button></section>`;
   $('#ire').onclick=()=>intro();if(!introSeen&&iv.hidden)intro();
   document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
   $('#nf').onsubmit=(e)=>{e.preventDefault();const n=$('#nm').value.trim();if(!n){$('#err').textContent=t('needName');return}
-    S.name=n;if(!S.seed){S.seed=(Math.random()*2147483646|0)+1;G=null}S.stage='wait';P();render()};
+    S.name=n;if(!S.seed){S.seed=(Math.random()*2147483646|0)+1;G=null}S.stage='wait';if(TEST)begin();P();render();if(TEST)scrollTo(0,0)};
   $('#org').onclick=()=>{location.hash='host'}}
 
+const begin=()=>{S.start=Date.now();S.stage='room';S.room=0;S.wrong=0};
 function rWait(){
   app.innerHTML=`<section class="scr">${sign(t('title'),'Ruya Al-Sihiya')}<h1 class="h">${t('waitT')}</h1><p class="lead">${t('hi',{n:esc(S.name)})} ${t('waitP')}</p><div class="card">${keypad(4)}</div><button type="button" class="link" id="chg">${t('changeName')}</button></section>`;
-  bindKp(4,(c)=>{if(!checkStart(c))return false;S.start=Date.now();S.stage='room';S.room=0;S.wrong=0;P();chime();setTimeout(render,450);return true});
+  bindKp(4,(c)=>{if(!checkStart(c))return false;begin();P();chime();setTimeout(render,450);return true});
   $('#chg').onclick=()=>{S.stage='welcome';P();render()}}
 
 /* the six rooms */
@@ -617,7 +620,7 @@ function bindSimon(){const seq=g().sim,fl=$('#fl'),msg=$('#smsg'),sw=$('#sw');le
 
 /* results travel from each phone to the organizer screen through the free ntfy.sh relay.
    copies opened outside github.io use a separate test channel */
-const RELAY='https://ntfy.sh/ruya-escape-df2v5admm9yggh'+(location.hostname.endsWith('.github.io')?'':'-test');
+const RELAY='https://ntfy.sh/ruya-escape-df2v5admm9yggh'+(location.hostname.endsWith('.github.io')?'':'-test')+TK;
 let sendBusy=false,sendNext=0;
 const sendSt=()=>{const e=$('#sendst');if(e){e.textContent=t(S.sent?'sent':'sending');e.classList.toggle('ok',S.sent)}};
 async function sendWin(){
@@ -640,11 +643,12 @@ function addAuto(d,at){
   HS.board.push({id:d.id,code,sec,at,name:d.name.trim().slice(0,30)||'—'});HP();hBoard(d.id);chime()}
 
 function rWin(){
-  app.innerHTML=`<section class="scr win"><div class="plate lg"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div>${sign('EXIT','Ruya Al-Sihiya',true)}<h1 class="h">${t('winT')}</h1><p class="lead">${t('winRun')}</p><p class="sendst" id="sendst" role="status"></p>
+  app.innerHTML=`<section class="scr win"><div class="plate lg"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div>${sign('EXIT','Ruya Al-Sihiya',true)}<h1 class="h">${t('winT')}</h1><p class="lead">${t(TEST?'testEnd':'winRun')}</p>${TEST?'':'<p class="sendst" id="sendst" role="status"></p>'}
   <div class="ticket"><div><small>${t('nameL2')}</small><b dir="auto">${esc(S.name)}</b></div><div><small>${t('time')}</small><b class="ltr big">${mmss(el())}</b></div><div><small>${t('code')}</small><b class="ltr code">${esc(S.vcode)}</b></div><div><small>${t('hintsN')}</small><b class="ltr">${S.hints.length}</b></div><div><small>${t('now')}</small><b class="ltr" id="nowc">${new Date().toLocaleTimeString('en-GB')}</b></div></div>
+  ${TEST?`<button type="button" class="btn" id="again">${t('again')}</button>`:''}
   <button type="button" class="link" id="org">${t('organizer')}</button>
   <div class="confetti" aria-hidden="true">${Array.from({length:36},(_,k)=>`<i style="left:${(k*37)%100}%;background:${COL[k%5]};animation-delay:${(k%9)*.13}s"></i>`).join('')}</div></section>`;
-  sendSt();sendWin();$('#org').onclick=()=>{location.hash='host'}}
+  sendSt();sendWin();if(TEST)$('#again').onclick=()=>{S=Object.assign(fresh(),{lang:S.lang,name:S.name});G=null;P();render();scrollTo(0,0)};$('#org').onclick=()=>{location.hash='host'}}
 
 /* organizer screen for the projector */
 const ask=(m,fn)=>{ov.innerHTML=`<div class="ovc"><p>${m}</p><div class="arow"><button type="button" class="btn" id="y">${t('yes')}</button><button type="button" class="btn ghost" id="n">${t('cancel')}</button></div></div>`;ov.hidden=false;$('#y').onclick=()=>{ov.hidden=true;fn()};$('#n').onclick=()=>{ov.hidden=true}};
@@ -671,7 +675,7 @@ function rHost(){
   if(!HS.ok){app.innerHTML=`<section class="scr"><form class="card hp" id="pf"><h1 class="h">${t('hostT')}</h1><label for="pw" style="margin-top:14px">${t('pass')}</label><div class="nrow"><input id="pw" type="password" autocomplete="off"><button class="btn">${t('enter')}</button></div><p class="err" id="perr" role="alert"></p></form><button type="button" class="link" id="hb2">${t('back')}</button></section>`;
     $('#pf').onsubmit=(e)=>{e.preventDefault();if(H('pw|'+$('#pw').value.trim().toLowerCase())===3759478161){HS.ok=true;HP();render()}else $('#perr').textContent=t('badPass')};
     $('#hb2').onclick=goBack;return}
-  app.innerHTML=`<section class="host"><div class="htop"><div class="plate"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div>${sign(t('title'),'Ruya Al-Sihiya · '+t('sub'))}<div class="hbtns"><button type="button" class="lang" id="hl">${S.lang==='ku'?'English':'کوردی'}</button><button type="button" class="lang" id="hb2">${t('back')}</button></div></div>
+  app.innerHTML=`<section class="host"><div class="htop"><div class="plate"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div>${sign(t('title'),'Ruya Al-Sihiya · '+t(TEST?'testT':'sub'))}<div class="hbtns"><button type="button" class="lang" id="hl">${S.lang==='ku'?'English':'کوردی'}</button><button type="button" class="lang" id="hb2">${t('back')}</button></div></div>
   <div class="hgrid"><div class="hcard" id="hmain"></div>
   <div class="hcard"><h2>${t('board')}</h2><p class="live" id="live" role="status"></p><ol class="board" id="board"></ol>
   <details class="bk"><summary>${t('check')}</summary><form id="af" class="af"><div class="arow"><input id="vc" class="ltr" placeholder="ABC-DEF" autocomplete="off" aria-label="${t('codeL')}" maxlength="9"><input id="vn" placeholder="${t('nameL2')}" aria-label="${t('nameL2')}" maxlength="30"><button class="btn">${t('add')}</button></div></form></details><p class="err" id="verr" role="alert"></p></div></div>
