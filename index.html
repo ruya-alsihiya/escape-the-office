@@ -424,7 +424,7 @@ introC:[['presents',''],['The meeting is over.','The power is out. So who is sti
 skip:'Skip',qrLocal:'This copy runs only on this computer, so phones cannot open it.',qrOpen:'Open the online admin page',tapN:'Tap to continue',testT:'Test game',testGo:'Start',testEnd:'This was a test game. Send a screenshot of this page to the organizer.',again:'Play again',introGo:'Enter the office',introRe:'Watch the intro again',sub:'Annual meeting game',
 intro:'The office has locked itself. Open 6 locks, and be the fastest to escape to win the prize.',
 rules:['Everyone starts together when the organizer shows the start code on the big screen.','Every player gets different codes, so copying your neighbour will not work.','A hint costs 60 seconds on your time.'],
-nameL:'Your name',nameL2:'Name',nameP:'e.g. Sara Ahmed',ready:"I'm ready",needName:'Write your name first.',
+nameL:'Your name',nameL2:'Name',nameP:'e.g. Shanaz Bakir',ready:"I'm ready",needName:'Write your name first.',
 hi:'Hi {n}!',waitT:'Waiting for the start',waitP:'Type the 4-digit start code from the big screen.',changeName:'Change name',
 roomOf:'Lock {n} of 6',rooms:['Reception','Pharmacy','Meeting room','Lab','Elevator',"Manager's office"],
 r0:'The reception door has a number lock. The receptionist left a note stuck on the glass.',
@@ -453,7 +453,7 @@ introC:[['پێشکەشی دەکات',''],['کۆبوونەوەکە تەواو ب�
 skip:'تێپەڕاندن',qrLocal:'ئەم کۆپییە تەنها لەسەر ئەم کۆمپیوتەرە کار دەکات، مۆبایل ناتوانێت بیکاتەوە.',qrOpen:'پەڕەی ڕێکخەری ئۆنلاین بکەرەوە',tapN:'دەست لە شاشەکە بدە بۆ بەردەوامبوون',testT:'یاری تاقیکردنەوە',testGo:'دەستپێکردن',testEnd:'ئەمە یاری تاقیکردنەوە بوو. وێنەی ئەم پەڕەیە بۆ ڕێکخەر بنێرە.',again:'دووبارە یاری بکە',introGo:'بچۆ ژوورەوە',introRe:'دووبارە ئینترۆکە ببینە',sub:'یاری کۆبوونەوەی ساڵانە',
 intro:'ئۆفیسەکە خۆی داخستووە. ٦ قفڵ بکەرەوە و خێراترین کەس بە لە دەربازبوون، بۆ ئەوەی خەڵاتەکە ببەیتەوە.',
 rules:['هەمووان پێکەوە دەست پێدەکەن کاتێک ڕێکخەر کۆدی دەستپێکردن لەسەر شاشە گەورەکە پیشان دەدات.','کۆدەکانی هەر یاریزانێک جیاوازن، بۆیە کۆپیکردن لە هاوڕێکەت سوودی نییە.','هەر یارمەتییەک ٦٠ چرکە دەخاتە سەر کاتەکەت.'],
-nameL:'ناوت',nameL2:'ناو',nameP:'بۆ نموونە: سارا ئەحمەد',ready:'ئامادەم',needName:'سەرەتا ناوت بنووسە.',
+nameL:'ناوت',nameL2:'ناو',nameP:'بۆ نموونە: شاناز بەکر',ready:'ئامادەم',needName:'سەرەتا ناوت بنووسە.',
 hi:'سڵاو {n}!',waitT:'چاوەڕوانی دەستپێکردن',waitP:'کۆدی ٤ ژمارەیی دەستپێکردن لە شاشە گەورەکەوە بنووسە.',changeName:'گۆڕینی ناو',
 roomOf:'قفڵی {n} لە 6',rooms:['پێشوازی','دەرمانخانە','ژووری کۆبوونەوە','تاقیگە','ئاسانسۆر','ژووری بەڕێوەبەر'],
 r0:'دەرگای پێشوازی قفڵێکی ژمارەیی پێوەیە. پێشوازیکار تێبینییەکی بە شووشەکەوە نووساندووە.',
@@ -635,12 +635,11 @@ function rWelcome(){
   <p class="lead">${t('intro')}</p>
   <form class="card" id="nf"><label for="nm">${t('nameL')}</label><div class="nrow"><input id="nm" maxlength="30" enterkeyhint="go" autocomplete="off" placeholder="${esc(t('nameP'))}" value="${esc(S.name)}"><button class="btn">${t(TEST?'testGo':'ready')}</button></div><p class="err" id="err" role="alert"></p></form>
   <ul class="rules">${t('rules').slice(TEST?1:0).map(x=>`<li>${x}</li>`).join('')}</ul>
-  <button type="button" class="link" id="ire">${t('introRe')}</button><button type="button" class="link" id="org">${t('organizer')}</button></section>`;
+  <button type="button" class="link" id="ire">${t('introRe')}</button></section>`;
   $('#ire').onclick=()=>intro();if(!introSeen&&iv.hidden)intro();
   document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
   $('#nf').onsubmit=(e)=>{e.preventDefault();const n=$('#nm').value.trim();if(!n){$('#err').textContent=t('needName');return}
-    S.name=n;if(!S.seed){S.seed=(Math.random()*2147483646|0)+1;G=null}S.stage='wait';if(TEST)begin();P();render();if(TEST)scrollTo(0,0)};
-  $('#org').onclick=()=>{location.hash='host'}}
+    S.name=n;if(!S.seed){S.seed=(Math.random()*2147483646|0)+1;G=null}S.stage='wait';if(TEST)begin();P();render();if(TEST)scrollTo(0,0)};}
 
 const begin=()=>{S.start=Date.now();S.stage='room';S.room=0;S.wrong=0};
 function rWait(){
@@ -746,9 +745,8 @@ function rWin(){
   app.innerHTML=`<section class="scr win"><div class="plate lg"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div>${sign('EXIT','Ruya Al-Sihiya',true)}<h1 class="h">${t('winT')}</h1><p class="lead">${t(TEST?'testEnd':'winRun')}</p>${TEST?'':'<p class="sendst" id="sendst" role="status"></p>'}
   <div class="ticket"><div><small>${t('nameL2')}</small><b dir="auto">${esc(S.name)}</b></div><div><small>${t('time')}</small><b class="ltr big">${mmss(el())}</b></div><div><small>${t('code')}</small><b class="ltr code">${esc(S.vcode)}</b></div><div><small>${t('hintsN')}</small><b class="ltr">${S.hints.length}</b></div><div><small>${t('now')}</small><b class="ltr" id="nowc">${new Date().toLocaleTimeString('en-GB')}</b></div></div>
   ${TEST?`<button type="button" class="btn" id="again">${t('again')}</button>`:''}
-  <button type="button" class="link" id="org">${t('organizer')}</button>
   <div class="confetti" aria-hidden="true">${Array.from({length:36},(_,k)=>`<i style="left:${(k*37)%100}%;background:${COL[k%5]};animation-delay:${(k%9)*.13}s"></i>`).join('')}</div></section>`;
-  sendSt();sendWin();if(TEST)$('#again').onclick=()=>{S=Object.assign(fresh(),{lang:S.lang,name:S.name});G=null;P();render();scrollTo(0,0)};$('#org').onclick=()=>{location.hash='host'}}
+  sendSt();sendWin();if(TEST)$('#again').onclick=()=>{S=Object.assign(fresh(),{lang:S.lang,name:S.name});G=null;P();render();scrollTo(0,0)};}
 
 /* organizer screen for the projector */
 const ask=(m,fn)=>{ov.innerHTML=`<div class="ovc"><p>${m}</p><div class="arow"><button type="button" class="btn" id="y">${t('yes')}</button><button type="button" class="btn ghost" id="n">${t('cancel')}</button></div></div>`;ov.hidden=false;$('#y').onclick=()=>{ov.hidden=true;fn()};$('#n').onclick=()=>{ov.hidden=true}};
