@@ -705,8 +705,8 @@ function bindSimon(){const seq=g().sim,fl=$('#fl'),msg=$('#smsg'),sw=$('#sw');le
     idx++;dots();if(idx===seq.length){busy=true;msg.textContent=t('open');ST.push(setTimeout(()=>solve(4),500))}})}
 
 /* results travel from each phone to the organizer screen through the free ntfy.sh relay.
-   copies opened outside github.io use a separate test channel */
-const RELAY='https://ntfy.sh/ruya-escape-df2v5admm9yggh'+(location.hostname.endsWith('.github.io')?'':'-test')+TK;
+   copies opened on a computer (localhost, local network or a file) use a separate test channel */
+const RELAY='https://ntfy.sh/ruya-escape-df2v5admm9yggh'+(/^$|^localhost$|\.local$|^\[|^[\d.]+$/.test(location.hostname)?'-test':'')+TK;
 let sendBusy=false,sendNext=0;
 const sendSt=()=>{const e=$('#sendst');if(e){e.textContent=t(S.sent?'sent':'sending');e.classList.toggle('ok',S.sent)}};
 async function sendWin(){
