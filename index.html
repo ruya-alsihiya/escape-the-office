@@ -234,7 +234,9 @@ input:focus{border-color:var(--exit)}
 .hstat b{font:800 46px/1 var(--num)}
 .qr{background:#fff;border-radius:10px;padding:10px;width:min(240px,70%);align-self:center}
 .qr svg,.qr img{display:block;width:100%;height:auto}
-.qr.sm{width:150px}
+.qr.sm{width:min(230px,70%)}
+.qrn{margin:0;color:#14264e;font-size:16px;line-height:1.6;text-align:center}
+.qrn a{display:block;margin-top:8px;color:#0b6d74;font-weight:700}
 .qr[hidden]{display:none}
 .sm{font-size:14px;color:var(--mute);margin:0;text-align:center;overflow-wrap:anywhere}
 .btn.big{min-height:66px;font-size:23px}
@@ -269,37 +271,38 @@ input:focus{border-color:var(--exit)}
 .intro{position:fixed;inset:0;z-index:30;background:#050a1a;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;outline:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .intro[hidden]{display:none}
 body:has(.intro:not([hidden])){overflow:hidden}
-.itop{display:flex;align-items:center;gap:10px;padding:12px max(16px,4vw)}
-.iseg{flex:1;display:flex;gap:5px}
-.iseg i{flex:1;height:4px;border-radius:2px;background:#2b4478;overflow:hidden}
-.iseg i::before{content:"";display:block;height:100%;background:#4bc4c4;transform:scaleX(0);transform-origin:left}
+.itop{position:absolute;z-index:2;inset:env(safe-area-inset-top) 0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px max(16px,4vw)}
+.iseg{flex:1 0 100%;display:flex;gap:5px}
+.iseg i{flex:1;height:4px;border-radius:2px;background:#ffffff38;overflow:hidden}
+.iseg i::before{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
 [dir=rtl] .iseg i::before{transform-origin:right}
 .iseg i.on::before,.iseg i.cur::before{transform:none}
 .iseg i.cur::before{animation:ifill var(--t) linear backwards}
-.istage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,4vh,36px);padding:0 max(16px,4vw) clamp(20px,6vh,56px)}
-.iart{position:relative;direction:ltr;width:min(100%,680px,72vh);aspect-ratio:4/3;overflow:hidden;border-radius:14px;animation:ifade .7s backwards}
-.iart>svg{display:block;width:100%;height:100%}
-.iart:has(.torch.b){border-radius:0}
-.iart:has(.torch.b)>svg{clip-path:inset(2px)}
+.itop .lang{background:#050a1ab3;border-color:#ffffff40;min-height:44px;padding-inline:18px;font-size:15px}
+.istage{flex:1;min-height:0;display:flex;flex-direction:column}
+.iart{position:relative;direction:ltr;flex:1;min-height:0;width:100%;overflow:hidden;padding:calc(84px + env(safe-area-inset-top)) 14px 22px;animation:ifade .6s backwards}
+.iart::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(#050a1a00,#050a1a);pointer-events:none}
+.iart>svg{display:block;width:100%;height:100%;overflow:visible}
 .iart svg *{transform-box:fill-box}
-.icap{text-align:center;max-width:640px;min-height:210px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.icap h2{font-size:clamp(29px,7.4vw,48px);line-height:1.15;animation:irise .7s .4s backwards}
-[dir=rtl] .icap h2{font-size:clamp(25px,6.2vw,42px);line-height:1.5}
-.icap p{margin:0;font-size:clamp(17px,4.4vw,21px);color:var(--mute);text-wrap:balance;animation:irise .7s var(--d2,1.5s) backwards}
-.icap .btn{margin-top:8px;min-width:220px;animation:irise .6s 2.4s backwards}
-@media (max-height:520px) and (orientation:landscape){.istage{flex-direction:row;gap:28px}.iart{flex:0 1 48%}.icap{flex:0 1 48%;min-height:0}}
-.ilogo{display:grid;place-items:center}
-.ilogo .plate{padding:22px 28px;border-radius:16px;width:min(88%,480px)}
+.icap{flex:none;text-align:center;padding:6px 20px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;background:#050a1a}
+.icap h2{font-size:clamp(30px,8.6vw,50px);line-height:1.15;animation:irise .7s .4s backwards}
+[dir=rtl] .icap h2{font-size:clamp(25px,7vw,42px);line-height:1.45}
+.icap p{margin:0;max-width:560px;font-size:clamp(17px,4.7vw,22px);line-height:1.55;color:#c9dbec;text-wrap:balance;animation:irise .7s var(--d2,1.5s) backwards}
+.inext{margin-top:6px;min-height:54px;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.icap .btn{margin-top:6px;width:min(100%,400px);min-height:54px;font-size:20px;animation:irise .6s 2s backwards}
+@media (max-height:520px) and (orientation:landscape){.istage{flex-direction:row}.iart{padding-top:70px}.iart::after{display:none}.icap{flex:0 0 46%;justify-content:center;padding-top:64px;gap:4px}.icap h2,[dir=rtl] .icap h2{font-size:23px}.icap p{font-size:16px}.inext{min-height:30px;margin:0}.icap .btn{min-height:46px}}
+@media (max-height:600px) and (orientation:portrait){.iart{padding-top:74px}.icap{gap:4px;padding-bottom:12px}.inext{min-height:32px;margin:0}}
+.ilogo{display:grid;place-items:center;padding-bottom:0;background:radial-gradient(circle at 50% 60%,#14305c,#050a1a 70%)}
+.ilogo .plate{padding:26px 24px;border-radius:18px;width:min(100%,520px)}
 .ilogo .logo{width:100%;background-size:contain}
 /* flashlight: a huge dark sheet with a hole in the middle */
-.torch{position:absolute;left:-150%;top:-150%;width:400%;height:400%;pointer-events:none;background:radial-gradient(circle at center,#0000 0,#050a1a22 5%,#050a1a 8.5%);opacity:0}
-.torch.a{animation:torchA 2.6s ease-in-out backwards}
-.torch.b{animation:torchB 6.4s ease-in-out infinite}
+.torch{position:absolute;left:-150%;top:-150%;width:400%;height:400%;pointer-events:none;background:radial-gradient(circle at center,#0000 0 13vmin,#050a1a66 20vmin,#050a1a 27vmin);opacity:0;animation:torchA 2.6s ease-in-out backwards}
+.beam{opacity:0;animation:torchB 6.4s ease-in-out infinite}
 @keyframes ifill{from{transform:scaleX(0)}}
 @keyframes ifade{from{opacity:0}}
 @keyframes irise{from{opacity:0;transform:translateY(14px)}}
 @keyframes torchA{0%{opacity:1;transform:translate(-18%,-6%)}45%{opacity:1;transform:translate(10%,2%)}75%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:scale(2.6)}}
-@keyframes torchB{0%,100%{opacity:1;transform:translate(-8%,-6%)}20%{opacity:1;transform:translate(0,-7%)}42%{opacity:1;transform:translate(8%,-4%)}64%{opacity:1;transform:translate(5%,6%)}84%{opacity:1;transform:translate(-7%,6%)}}
+@keyframes torchB{0%,100%{opacity:1;transform:translate(92px,92px)}20%{opacity:1;transform:translate(290px,92px)}42%{opacity:1;transform:translate(298px,228px)}64%{opacity:1;transform:translate(204px,356px)}84%{opacity:1;transform:translate(96px,242px)}}
 .w{fill:#101d40;animation:wout .25s backwards}
 @keyframes wout{from{fill:#ffd98a}}
 .who{animation:ifade .5s 4s backwards}
@@ -310,13 +313,13 @@ body:has(.intro:not([hidden])){overflow:hidden}
 .eyes{opacity:0;transform-origin:center;animation:eyes 6.4s infinite}
 @keyframes eyes{0%,48%{opacity:0}50%,56%{opacity:1;transform:none}57.5%{opacity:1;transform:scaleY(.1)}59%,66%{opacity:1;transform:none}68%,100%{opacity:0}}
 .kf{animation:kfly .7s cubic-bezier(.2,.9,.3,1.2) backwards}
-@keyframes kfly{from{transform:translateY(-190px) rotate(-70deg);opacity:0}}
+@keyframes kfly{from{transform:translateY(-240px) rotate(-70deg);opacity:0}}
 .dl{transform-origin:center;animation:dturn 3.4s .4s ease-in-out backwards}
 @keyframes dturn{from{transform:rotate(-300deg)}40%{transform:rotate(60deg)}70%{transform:rotate(-80deg)}}
 .ex{animation:exon 1.3s .3s backwards}
 @keyframes exon{0%,30%{opacity:.12}36%,52%{opacity:1}56%,84%{opacity:.2}}
 .od{transform-origin:left center;animation:dopen 1.2s 1.6s ease-in-out backwards}
-@keyframes dopen{from{transform:scaleX(7.5)}}
+@keyframes dopen{from{transform:scaleX(8)}}
 .lt{animation:ifade 1.2s 1.8s backwards}
 </style>
 
@@ -332,8 +335,14 @@ main{flex:1;display:flex;flex-direction:column;width:100%;padding:10px 14px calc
 /* first page */
 body:has(.first) .bar{display:none}
 .plate.lg{padding:10px 16px}.plate.lg .logo{width:min(210px,56vw)}
-.first .hall{aspect-ratio:3.2/1}
-.sign.big{padding:10px 12px;gap:10px}.sign.big .sr{width:54px;height:42px}.sign.big b{font-size:clamp(21px,6.6vw,30px);line-height:1.3}
+body:has(.first) main{padding-top:0}
+.first{gap:12px}
+.first .plate.lg{position:relative;z-index:1;margin:calc(14px + env(safe-area-inset-top)) 0 calc(-98px - env(safe-area-inset-top))}.first .plate.lg .logo{width:190px}
+.first .hall{width:calc(100% + 28px);margin:0 -14px;aspect-ratio:auto;height:clamp(200px,38vh,330px);padding-top:56px;background:#040816;border:0;border-radius:0}
+.first .lead{font-size:17px;text-align:center}
+.first .nrow{flex-direction:column}.first .nrow input,.first .nrow .btn{flex:none;width:100%;min-height:52px;font-size:18px}
+.first .rules{font-size:15px}
+.sign.big{padding:10px 12px;gap:10px}.sign.big .sr{width:54px;height:42px}.sign.big b{font-size:clamp(21px,7.4vw,34px);line-height:1.3}[dir=rtl] .sign.big b{font-size:clamp(16px,5.1vw,26px)}.sign b{text-wrap:balance}
 .sign .sa{width:24px;height:24px}
 .over{margin-top:-40px}
 .lb{min-height:46px}
@@ -385,7 +394,7 @@ body:has(.first) .bar{display:none}
 .rxh,.clues>b{display:none}.clues ul{margin:0}.eq{padding:4px 0}
 .clks svg{width:min(100%,60px)}.clks figcaption{font-size:13px}.calln{padding:6px 10px;line-height:1.35;font-size:13px}.calln ol{font-size:15px;gap:2px}
 .eb{width:56px}.ebs{gap:8px}
-.first .hall{display:none}.first .over{margin:0}
+.first .hall{height:196px}.first .plate.lg{margin:8px 0 -68px;padding:6px 12px}.first .plate.lg .logo{width:152px}.first{gap:9px}.first .lead{font-size:15.5px}.first .nrow{flex-direction:row}.first .nrow input{flex:1 1 0;width:auto}.first .nrow .btn{width:auto}
 }
 @media (max-width:600px) and (min-height:500px){#play{position:sticky;bottom:0;z-index:3}}
 </style>
@@ -403,8 +412,8 @@ const FQ=[262,294,330,349,392,440];
 const T={
 en:{title:'Escape the Office',
 introC:[['presents',''],['The meeting is over.','The power is out. So who is still inside?'],['Every door locked itself.','6 rooms. 6 locks. One way out.'],['Every room hides a secret.','Some secrets only show in the dark.'],['Find 5 keys.',"Remember their numbers. The manager's safe will ask for them."],['The fastest one out wins the prize.','Trust no one: their codes will not open your doors.']],
-skip:'Skip',testT:'Test game',testGo:'Start the test',testEnd:'This was a test game. Send a screenshot of this page to the organizer.',again:'Play again',introGo:'Enter the office',introRe:'Watch the intro again',sub:'Annual meeting game',
-intro:'It is late after the annual meeting. The power cuts out and every door in the office locks itself. Open 6 locks and reach the exit first to win the prize.',
+skip:'Skip',qrLocal:'This copy runs only on this computer, so phones cannot open it.',qrOpen:'Open the online admin page',tapN:'Tap to continue',testT:'Test game',testGo:'Start',testEnd:'This was a test game. Send a screenshot of this page to the organizer.',again:'Play again',introGo:'Enter the office',introRe:'Watch the intro again',sub:'Annual meeting game',
+intro:'The office has locked itself. Open 6 locks, and be the fastest to escape to win the prize.',
 rules:['Everyone starts together when the organizer shows the start code on the big screen.','Every player gets different codes, so copying your neighbour will not work.','A hint costs 60 seconds on your time.'],
 nameL:'Your name',nameL2:'Name',nameP:'e.g. Sara Ahmed',ready:"I'm ready",needName:'Write your name first.',
 hi:'Hi {n}!',waitT:'Waiting for the start',waitP:'Type the 4-digit start code from the big screen.',changeName:'Change name',
@@ -431,8 +440,8 @@ hostT:'Organizer screen',pass:'Organizer password',enter:'Open',badPass:'Wrong p
 join:'Open the game link on your phone, pick a language and write your name.',enterCode:'Type this start code on your phone'},
 ku:{title:'لە ئۆفیس دەرباز بە',
 introC:[['پێشکەشی دەکات',''],['کۆبوونەوەکە تەواو بوو.','کارەبا بڕاوە. ئەی کێ هێشتا لە ژوورەوەیە؟'],['هەموو دەرگاکان خۆیان داخست.','٦ ژوور. ٦ قفڵ. تەنها یەک ڕێگای دەرچوون.'],['هەر ژوورێک نهێنییەکی تێدایە.','هەندێک نهێنی تەنها لە تاریکیدا دەردەکەون.'],['٥ کلیل بدۆزەرەوە.','ژمارەکانیان لەبیر بێت. سندوقی بەڕێوەبەر داوایان دەکات.'],['خێراترین کەس خەڵاتەکە دەباتەوە.','متمانە بە کەس مەکە: کۆدی ئەوان دەرگای تۆ ناکاتەوە.']],
-skip:'تێپەڕاندن',testT:'یاری تاقیکردنەوە',testGo:'دەستپێکردنی تاقیکردنەوە',testEnd:'ئەمە یاری تاقیکردنەوە بوو. وێنەی ئەم پەڕەیە بۆ ڕێکخەر بنێرە.',again:'دووبارە یاری بکە',introGo:'بچۆ ژوورەوە',introRe:'دووبارە ئینترۆکە ببینە',sub:'یاری کۆبوونەوەی ساڵانە',
-intro:'درەنگانی شەوە، دوای کۆبوونەوەی ساڵانە. کارەبا دەبڕێت و هەموو دەرگاکانی ئۆفیس خۆیان دادەخەن. ٦ قفڵ بکەرەوە و یەکەم کەس بە کە دەگاتە دەرگای دەرچوون، بۆ ئەوەی خەڵاتەکە ببەیتەوە.',
+skip:'تێپەڕاندن',qrLocal:'ئەم کۆپییە تەنها لەسەر ئەم کۆمپیوتەرە کار دەکات، مۆبایل ناتوانێت بیکاتەوە.',qrOpen:'پەڕەی ڕێکخەری ئۆنلاین بکەرەوە',tapN:'دەست لە شاشەکە بدە بۆ بەردەوامبوون',testT:'یاری تاقیکردنەوە',testGo:'دەستپێکردن',testEnd:'ئەمە یاری تاقیکردنەوە بوو. وێنەی ئەم پەڕەیە بۆ ڕێکخەر بنێرە.',again:'دووبارە یاری بکە',introGo:'بچۆ ژوورەوە',introRe:'دووبارە ئینترۆکە ببینە',sub:'یاری کۆبوونەوەی ساڵانە',
+intro:'ئۆفیسەکە خۆی داخستووە. ٦ قفڵ بکەرەوە و خێراترین کەس بە لە دەربازبوون، بۆ ئەوەی خەڵاتەکە ببەیتەوە.',
 rules:['هەمووان پێکەوە دەست پێدەکەن کاتێک ڕێکخەر کۆدی دەستپێکردن لەسەر شاشە گەورەکە پیشان دەدات.','کۆدەکانی هەر یاریزانێک جیاوازن، بۆیە کۆپیکردن لە هاوڕێکەت سوودی نییە.','هەر یارمەتییەک ٦٠ چرکە دەخاتە سەر کاتەکەت.'],
 nameL:'ناوت',nameL2:'ناو',nameP:'بۆ نموونە: سارا ئەحمەد',ready:'ئامادەم',needName:'سەرەتا ناوت بنووسە.',
 hi:'سڵاو {n}!',waitT:'چاوەڕوانی دەستپێکردن',waitP:'کۆدی ٤ ژمارەیی دەستپێکردن لە شاشە گەورەکەوە بنووسە.',changeName:'گۆڕینی ناو',
@@ -551,43 +560,46 @@ const introMark=(v)=>{introSeen=v;try{v?sessionStorage.setItem(IK,'1'):sessionSt
 const introStop=()=>{iT.forEach(clearTimeout);iT=[];iv.hidden=true;iv.innerHTML='';app.inert=$('#bar').inert=false};
 const introEnd=()=>{introMark(true);introStop();scrollTo(0,0)};
 const padlock=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0v-5a5 5 0 0 1 10 0v5" stroke="#dfe7ee" fill="none" stroke-width="2.6"/><rect x="-8" y="0" width="16" height="13" rx="2" fill="#dfe7ee"/><circle cx="0" cy="6" r="2" fill="#14264e"/></g>`;
+/* scenes are drawn for tall phone screens; backgrounds run far past the 400x440 frame so they fill any screen */
+const isv=(x)=>`<svg viewBox="0 0 400 440" aria-hidden="true">${x}</svg>`,BGR='x="-1200" y="-1000" width="2800" height="2600"';
 const IA=[
  /* the logo, found by flashlight */
- ()=>`<div class="iart ilogo"><div class="plate"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div><div class="torch a"></div></div>`,
+ ()=>`<div class="iart ilogo"><div class="plate"><span class="logo" role="img" aria-label="Ruya Al-Sihiya"></span></div><div class="torch"></div></div>`,
  /* the office goes dark window by window, then one light comes back */
- ()=>`<div class="iart"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#081027"/><circle cx="330" cy="52" r="20" fill="#dfe9f4"/><circle cx="322" cy="46" r="19" fill="#081027"/>
-  ${[[30,40],[70,86],[52,150],[368,120],[290,28],[350,180],[96,30]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.5" fill="#a9c3dc"/>`).join('')}
-  <path d="M0 300v-70h44v-28h40v98zM316 300v-90h46v30h38v60z" fill="#0b1735"/><rect x="104" y="52" width="192" height="248" fill="#1a2b57"/><rect x="96" y="44" width="208" height="10" fill="#2b4478"/>
-  <rect x="164" y="14" width="72" height="30" rx="3" fill="#120606"/><text x="200" y="37" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="25" fill="#ff5a4e">23:47</text>
-  ${Array.from({length:20},(_,k)=>`<rect class="w" x="${120+(k%4)*43}" y="${68+Math.floor(k/4)*38}" width="31" height="25" style="animation-delay:${(1.2+((k*7)%20)*.1).toFixed(1)}s"/>`).join('')}
-  <g class="who"><rect x="206" y="106" width="31" height="25" fill="#4bc4c4"/><circle cx="222" cy="116" r="4.5" fill="#06122b"/><path d="M213 131c0-13 18-13 18 0z" fill="#06122b"/></g>
-  <rect x="182" y="264" width="36" height="36" fill="#081027"/><path d="M200 264v36" stroke="#2b4478" stroke-width="2"/><rect y="297" width="400" height="3" fill="#2b4478"/></svg></div>`,
+ ()=>`<div class="iart">${isv(`<rect ${BGR} fill="#081027"/><circle cx="352" cy="50" r="25" fill="#dfe9f4"/><circle cx="342" cy="43" r="23" fill="#081027"/>
+  ${[[22,30],[60,86],[34,170],[378,130],[300,6],[356,196],[112,12],[-40,90],[440,60],[70,-40],[250,-50],[330,-80],[150,-90],[20,-110]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.8" fill="#a9c3dc"/>`).join('')}
+  <path d="M-1200 1600V300H-60v-50H24v-40h66v1390zM310 1600V236h58v44h92v-30h1140v1350z" fill="#0c1a3b"/><rect x="88" y="68" width="224" height="1500" fill="#1a2b57"/><rect x="78" y="58" width="244" height="12" fill="#2b4478"/>
+  <rect x="152" y="16" width="96" height="42" rx="4" fill="#120606"/><text x="200" y="48" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="35" fill="#ff5a4e">23:47</text>
+  ${Array.from({length:24},(_,k)=>`<rect class="w" x="${106+(k%4)*51}" y="${88+Math.floor(k/4)*47}" width="35" height="31" style="animation-delay:${(1.2+((k*7)%24)*.085).toFixed(2)}s"/>`).join('')}
+  <g class="who"><rect x="208" y="135" width="35" height="31" fill="#4bc4c4"/><circle cx="225.500" cy="147" r="5.500" fill="#06122b"/><path d="M214 166c0-16 23-16 23 0z" fill="#06122b"/></g>
+  <rect x="176" y="380" width="48" height="60" fill="#081027"/><path d="M200 380v60" stroke="#2b4478" stroke-width="2"/><rect x="-1200" y="438" width="2800" height="1200" fill="#081027"/>`)}</div>`,
  /* six doors slam, six locks drop */
- ()=>`<div class="iart"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0f1d40"/><path d="M0 238h400v62H0z" fill="#081027"/><path d="M0 238h400" stroke="#2b4478" stroke-width="3"/>
-  ${[0,1,2,3,4,5].map(k=>{const x=14+k*63,d=.7+k*.42;return `<text x="${x+28}" y="62" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="26" fill="#a9c3dc">${k+1}</text><rect x="${x-3}" y="75" width="62" height="163" fill="#2b4478"/><rect x="${x}" y="78" width="56" height="160" fill="#ffe3a3"/><g class="dr" style="animation-delay:${d}s"><rect x="${x}" y="78" width="56" height="160" fill="#1c3468"/><rect x="${x+9}" y="90" width="38" height="46" fill="#14264e"/><rect x="${x+9}" y="180" width="38" height="46" fill="#14264e"/></g><g class="lk" style="animation-delay:${(d+.3).toFixed(2)}s">${padlock(x+28,154,1.25)}</g>`}).join('')}</svg></div>`,
+ ()=>`<div class="iart">${isv(`<rect ${BGR} fill="#0f1d40"/><rect x="-1200" y="206" width="2800" height="10" fill="#081027"/><rect x="-1200" y="428" width="2800" height="1200" fill="#081027"/>
+  ${[0,1,2,3,4,5].map(k=>{const x=24+(k%3)*128,y=k<3?42:264,d=.7+k*.42;return `<text x="${x+48}" y="${y-11}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="32" fill="#a9c3dc">${k+1}</text><rect x="${x-5}" y="${y-5}" width="106" height="169" fill="#2b4478"/><rect x="${x}" y="${y}" width="96" height="164" fill="#ffe3a3"/><g class="dr" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="96" height="164" fill="#1c3468"/><rect x="${x+14}" y="${y+14}" width="68" height="42" fill="#14264e"/><rect x="${x+14}" y="${y+110}" width="68" height="40" fill="#14264e"/></g><g class="lk" style="animation-delay:${(d+.3).toFixed(2)}s">${padlock(x+48,y+78,1.9)}</g>`}).join('')}`)}</div>`,
  /* a flashlight finds a piece of every room; something looks back */
- ()=>`<div class="iart"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#d9e4ea"/><path d="M0 75h400M0 150h400M0 225h400M80 0v300M160 0v300M240 0v300M320 0v300" stroke="#b7c8d3" stroke-width="1.5"/>
-  <g transform="rotate(-7 72 78)"><rect x="36" y="42" width="72" height="68" fill="#ffd23f"/><rect x="36" y="42" width="72" height="11" fill="#efbd22"/><text x="72" y="95" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="34" fill="#1d1d1d">?</text></g>
-  <g transform="translate(200 62) rotate(-24)"><rect x="-38" y="-16" width="76" height="32" rx="16" fill="#fff" stroke="#8aa5b5" stroke-width="2"/><path d="M0-16h-22a16 16 0 0 0 0 32H0z" fill="#e5383b"/></g>
-  <g transform="translate(328 92)"><circle r="38" fill="#fbfdfe" stroke="#1f2c50" stroke-width="5"/><path d="M0-32v6M0 32v-6M-32 0h6M32 0h-6" stroke="#4d5c85" stroke-width="3"/><path d="M0 0V-24" stroke="#4d5c85" stroke-width="3" stroke-linecap="round"/><path d="M0 0-14-10" stroke="#d62828" stroke-width="6" stroke-linecap="round"/><circle r="4" fill="#1c2f5c"/></g>
-  <g transform="translate(288 208)"><rect x="-30" y="-42" width="60" height="84" rx="8" fill="#9ea9b4"/><circle cy="-18" r="14" fill="#ffc43d"/><circle cy="18" r="14" fill="#eef2f5"/><path d="M-6-14 0-24l6 10zM-6 14 0 24l6-10z" fill="#33403d"/></g>
-  <g transform="translate(86 212)"><path d="M-9-42h18v20l19 36a8 8 0 0 1-7 12h-42a8 8 0 0 1-7-12l19-36z" fill="#f2fbff" stroke="#5f8797" stroke-width="3"/><path d="M-20 0h40l7 14a8 8 0 0 1-6 10h-42a8 8 0 0 1-6-10z" fill="#2ec46d"/></g></svg>
-  <div class="torch b"></div><svg viewBox="0 0 400 300" style="position:absolute;inset:0" aria-hidden="true"><g class="eyes"><path d="M40 246q12-13 24 0-12 11-24 0zM76 246q12-13 24 0-12 11-24 0z" fill="#e9fbff"/><circle cx="54" cy="246" r="3.6" fill="#050a1a"/><circle cx="90" cy="246" r="3.6" fill="#050a1a"/></g></svg></div>`,
+ ()=>`<div class="iart">${isv(`<defs><pattern id="iw" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0v80" fill="none" stroke="#b7c8d3" stroke-width="2"/></pattern><radialGradient id="ib" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="112"><stop offset=".45" stop-color="#050a1a" stop-opacity="0"/><stop offset=".75" stop-color="#050a1a" stop-opacity=".5"/><stop offset="1" stop-color="#050a1a"/></radialGradient></defs><rect ${BGR} fill="#d9e4ea"/><rect ${BGR} fill="url(#iw)"/>
+  <g transform="translate(92 90) rotate(-7)"><rect x="-46" y="-44" width="92" height="88" fill="#ffd23f"/><rect x="-46" y="-44" width="92" height="14" fill="#efbd22"/><text y="26" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="48" fill="#1d1d1d">?</text></g>
+  <g transform="translate(294 88) rotate(-24)"><rect x="-52" y="-22" width="104" height="44" rx="22" fill="#fff" stroke="#8aa5b5" stroke-width="2"/><path d="M0-22h-30a22 22 0 0 0 0 44H0z" fill="#e5383b"/></g>
+  <g transform="translate(302 232)"><circle r="50" fill="#fbfdfe" stroke="#1f2c50" stroke-width="6"/><path d="M0-42v8M0 42v-8M-42 0h8M42 0h-8" stroke="#4d5c85" stroke-width="4"/><path d="M0 0v-32" stroke="#4d5c85" stroke-width="4" stroke-linecap="round"/><path d="M0 0-19-13" stroke="#d62828" stroke-width="8" stroke-linecap="round"/><circle r="5" fill="#1c2f5c"/></g>
+  <g transform="translate(204 368)"><rect x="-38" y="-54" width="76" height="108" rx="10" fill="#9ea9b4"/><circle cy="-23" r="18" fill="#ffc43d"/><circle cy="23" r="18" fill="#eef2f5"/><path d="M-8-18 0-31l8 13zM-8 18 0 31l8-13z" fill="#33403d"/></g>
+  <g transform="translate(94 248)"><path d="M-12-56h24v27l25 47a11 11 0 0 1-9 16h-56a11 11 0 0 1-9-16l25-47z" fill="#f2fbff" stroke="#5f8797" stroke-width="4"/><path d="M-26 0h52l9 18a10 10 0 0 1-8 13h-54a10 10 0 0 1-8-13z" fill="#2ec46d"/></g>
+  <g class="beam"><rect x="-2400" y="-2200" width="4800" height="4400" fill="url(#ib)"/></g>
+  <g class="eyes"><path d="M46 390q17-19 34 0-17 16-34 0zM96 390q17-19 34 0-17 16-34 0z" fill="#e9fbff"/><circle cx="66" cy="390" r="5" fill="#050a1a"/><circle cx="116" cy="390" r="5" fill="#050a1a"/></g>`)}</div>`,
  /* five keys and the safe */
- ()=>`<div class="iart"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0f1d40"/><rect x="118" y="20" width="164" height="156" rx="12" fill="#3a4872" stroke="#6577a5" stroke-width="4"/><rect x="132" y="34" width="136" height="128" rx="7" fill="#263257"/><rect x="108" y="52" width="12" height="26" rx="3" fill="#6577a5"/><rect x="108" y="118" width="12" height="26" rx="3" fill="#6577a5"/>
-  <g class="dl"><circle cx="200" cy="98" r="45" fill="#d6dcda"/>${Array.from({length:24},(_,k)=>`<path d="M200 56v${k%6?7:12}" stroke="#263257" stroke-width="2.5" transform="rotate(${k*15} 200 98)" style="transform-box:view-box"/>`).join('')}<circle cx="200" cy="98" r="25" fill="#4d5c85"/><path d="M200 76v22" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-  ${COL.map((c,k)=>`<g class="kf" style="animation-delay:${(.9+k*.35).toFixed(2)}s"><svg x="${14+k*76}" y="206" width="68" height="34" viewBox="0 0 48 24" style="color:${c}"><use href="#key"/></svg><text x="${48+k*76}" y="280" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="32" fill="${c}">?</text></g>`).join('')}</svg></div>`,
+ ()=>`<div class="iart">${isv(`<rect ${BGR} fill="#0f1d40"/><rect x="88" y="8" width="224" height="214" rx="15" fill="#3a4872" stroke="#6577a5" stroke-width="5"/><rect x="106" y="26" width="188" height="178" rx="9" fill="#263257"/><rect x="74" y="46" width="16" height="36" rx="4" fill="#6577a5"/><rect x="74" y="148" width="16" height="36" rx="4" fill="#6577a5"/>
+  <g class="dl"><circle cx="200" cy="115" r="66" fill="#d6dcda"/>${Array.from({length:24},(_,k)=>`<path d="M200 54v${k%6?10:17}" stroke="#263257" stroke-width="3.500" transform="rotate(${k*15} 200 115)" style="transform-box:view-box"/>`).join('')}<circle cx="200" cy="115" r="36" fill="#4d5c85"/><path d="M200 84v31" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+  ${COL.map((c,k)=>{const x=k<3?20+k*128:84+(k-3)*128,y=k<3?244:344;return `<g class="kf" style="animation-delay:${(.9+k*.35).toFixed(2)}s"><svg x="${x}" y="${y}" width="104" height="52" viewBox="0 0 48 24" style="color:${c}"><use href="#key"/></svg><text x="${x+52}" y="${y+84}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="38" fill="${c}">?</text></g>`}).join('')}`)}</div>`,
  /* the exit */
- ()=>`<div class="iart"><svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#060b1c"/><path d="M0 0 130 60v158L0 300z" fill="#0f1d40"/><path d="M400 0 270 60v158l130 82z" fill="#0c1836"/><path d="M0 300l130-82h140l130 82z" fill="#0c1733"/><rect x="130" y="60" width="140" height="158" fill="#0a1430"/>
-  <path class="lt" d="M166 218h68l70 82H96z" fill="#8ff0ee" opacity=".32"/><rect x="163" y="115" width="74" height="103" fill="#32508a"/><rect x="167" y="119" width="66" height="99" fill="#e9fffe"/><rect class="od" x="167" y="119" width="8.8" height="99" fill="#1c3468"/>
-  <g class="ex"><rect x="140" y="66" width="120" height="40" rx="4" fill="#0b878f" stroke="#fff" stroke-width="3"/><svg x="146" y="71" width="40" height="30" viewBox="0 0 80 64" style="color:#fff"><use href="#run"/></svg><text x="219" y="96" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="29" fill="#fff">EXIT</text></g></svg></div>`];
+ ()=>`<div class="iart">${isv(`<rect ${BGR} fill="#060b1c"/><path d="M110 70-1090-770V1510L110 340z" fill="#0f1d40"/><path d="M290 70 1490-770V1510L290 340z" fill="#0c1836"/><path d="M110 340h180l1200 1170H-1090z" fill="#0c1733"/><rect x="110" y="70" width="180" height="270" fill="#0a1430"/>
+  <path class="lt" d="M147 340h106l600 1100H-453z" fill="#8ff0ee" opacity=".3"/><rect x="141" y="154" width="118" height="186" fill="#32508a"/><rect x="147" y="160" width="106" height="180" fill="#e9fffe"/><rect class="od" x="147" y="160" width="13.250" height="180" fill="#1c3468"/>
+  <g class="ex"><rect x="112" y="84" width="176" height="58" rx="6" fill="#0b878f" stroke="#fff" stroke-width="4"/><svg x="122" y="91" width="58" height="44" viewBox="0 0 80 64" style="color:#fff"><use href="#run"/></svg><text x="228" y="128" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="43" fill="#fff">EXIT</text></g>`)}</div>`];
 /* sounds start only after the first tap, because phones block sound before that */
 const IS=[[[2000,220,.5]],[[1200,90,.5],[2000,75,.6],[3100,55,1],[4000,620,.3]],[0,1,2,3,4,5].map(k=>[950+k*420,72,.22]),[0,1,2,3,4,5,6].map(k=>[500+k*1000,k%2?1250:1600,.04]),[0,1,2,3,4].map(k=>[1200+k*350,523+k*90,.16]),[[700,110,.2],[1300,110,.2],[2000,523,.3],[2200,784,.5]]];
 function intro(k=0){
   if(k>=IA.length)return introEnd();
   iT.forEach(clearTimeout);const c=t('introC')[k],last=k===IA.length-1,kept=iv.hidden?null:document.activeElement?.id;
   iv.innerHTML=`<div class="itop"><div class="iseg" aria-hidden="true">${IA.map((_,j)=>`<i class="${j<k||(last&&j===k)?'on':j===k?'cur':''}" style="--t:${IT[k]}ms"></i>`).join('')}</div><button type="button" class="lang" id="il">${S.lang==='ku'?'English':'کوردی'}</button><button type="button" class="lang" id="is">${t('skip')}</button></div>
-  <div class="istage">${IA[k]()}<div class="icap" aria-live="polite" style="--d2:${k===1?3.9:1.5}s"><h2>${c[0]}</h2>${c[1]?`<p>${c[1]}</p>`:''}${last?`<button type="button" class="btn" id="ig">${t('introGo')}</button>`:''}</div></div>`;
+  <div class="istage">${IA[k]()}<div class="icap" aria-live="polite" style="--d2:${k===1?3.9:1.5}s"><h2>${c[0]}</h2>${c[1]?`<p>${c[1]}</p>`:''}${last?`<button type="button" class="btn" id="ig">${t('introGo')}</button>`:`<span class="inext">${t('tapN')}</span>`}</div></div>`;
   iv.hidden=false;iv.setAttribute('aria-label',t('title'));app.inert=$('#bar').inert=true;
   (last?$('#ig'):kept==='il'?$('#il'):iv).focus({preventScroll:true});
   iT=IS[k].map(([ms,f,d])=>setTimeout(()=>tone(f,d,f<130?'square':'triangle',f<130?.1:.08),ms));
@@ -728,8 +740,10 @@ function rWin(){
 const ask=(m,fn)=>{ov.innerHTML=`<div class="ovc"><p>${m}</p><div class="arow"><button type="button" class="btn" id="y">${t('yes')}</button><button type="button" class="btn ghost" id="n">${t('cancel')}</button></div></div>`;ov.hidden=false;$('#y').onclick=()=>{ov.hidden=true;fn()};$('#n').onclick=()=>{ov.hidden=true}};
 const goBack=()=>{location.hash=''};
 function drawQR(){const q=$('#qr');if(!q)return;if(!HS.link){q.hidden=true;return}q.hidden=false;
+  /* a copy running on this computer cannot be opened by phones, so point to the online page instead of drawing a dead code */
+  if(/^(file:|https?:\/\/(localhost|127\.))/i.test(HS.link)){q.innerHTML=`<p class="qrn">${t('qrLocal')}<a href="https://ruya-alsihiya.github.io/escape-the-office/${TEST?'?test':''}#host" target="_blank" rel="noopener">${t('qrOpen')}</a></p>`;return}
   if(typeof qrcode!=='function'){q.innerHTML=`<p class="sm ltr" style="color:#111">${esc(HS.link)}</p>`;return}
-  try{const x=qrcode(0,'M');x.addData(HS.link);x.make();q.innerHTML=x.createSvgTag(6,2)}catch(e){q.innerHTML=`<p class="sm ltr" style="color:#111">${esc(HS.link)}</p>`}}
+  try{const x=qrcode(0,'M');x.addData(HS.link);x.make();q.innerHTML=x.createSvgTag(6,24)}catch(e){q.innerHTML=`<p class="sm ltr" style="color:#111">${esc(HS.link)}</p>`}}
 const ranked=()=>[...HS.board].sort((x,y)=>x.sec-y.sec||(x.at||0)-(y.at||0));
 function hWinner(m){const [a,...r]=ranked();
   m.innerHTML=(a?`<div class="champ"><small><span dir="rtl">${T.ku.winner}</span> · <span dir="ltr">${T.en.winner}</span></small><b class="cn" dir="auto">${esc(a.name)}</b><b class="ct ltr">${mmss(a.sec)}</b></div>
