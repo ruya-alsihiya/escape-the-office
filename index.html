@@ -152,12 +152,14 @@ input:focus{border-color:var(--exit)}
 .eq b{font:800 29px/1 var(--num)}
 .eq.q b{color:#d62828}
 .sg{display:block;width:110px;height:28px;margin:4px 0 2px auto}
-.mroom{display:flex;align-items:center;gap:14px;padding:18px 14px 22px;background:linear-gradient(#1b3163 0 calc(100% - 12px),#6d5034 0)}
+.mroom{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px 14px 22px;background:linear-gradient(#1b3163 0 calc(100% - 12px),#6d5034 0)}
 .clks{flex:1.75;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .clks figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:5px}
 .clks svg{display:block;width:min(100%,130px);filter:drop-shadow(0 5px 6px #0007)}
 .clks figcaption{font-weight:700;font-size:15px;line-height:1.5}
 .calln{flex:1;background:var(--sticky);color:#1d1d1d;padding:14px 10px 16px;transform:rotate(2deg);box-shadow:0 8px 16px #0007;font-size:15px;line-height:1.5}
+.offs{order:-1;flex:1 0 100%;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;font-size:15px;line-height:1.5}
+.offs b{background:#fbfdfe;color:#1c2f5c;padding:3px 10px;border-radius:4px;box-shadow:0 3px 6px #0006}
 .calln ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-weight:700;font-size:16px}
 .calln li{display:flex;align-items:center;gap:7px}
 .calln i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#1d1d1d;color:var(--sticky);font:800 15px/1 var(--num)}
@@ -358,7 +360,7 @@ body:has(.first) main{padding-top:0}
 .scr:not(.rm6)>.inv{display:none}
 .inv svg{width:24px}
 .shelf{padding:10px 10px 14px}.rx{padding:8px 14px 4px}.rxh{padding-bottom:4px}.rxh b{font-size:24px}.eq{padding:5px 0}.eq:last-of-type{border:0}.eq b{font-size:26px}.sg{display:none}
-.mroom{padding:12px 12px 20px;gap:12px}.clks{gap:6px 10px}.clks svg{width:min(100%,84px)}.clks figcaption{font-size:14px;line-height:1.4}.clks figure{gap:2px}.calln{padding:10px}.calln ol{gap:4px;margin-top:5px}
+.mroom{padding:12px 12px 20px;gap:10px 12px}.offs{font-size:14px;line-height:1.4}.offs b{padding:2px 8px}.clks{gap:6px 10px}.clks svg{width:min(100%,84px)}.clks figcaption{font-size:14px;line-height:1.4}.clks figure{gap:2px}.calln{padding:10px}.calln ol{gap:4px;margin-top:5px}
 .safe{margin:0;border:0;border-radius:0;padding:14px 12px 16px;gap:12px}.srw{gap:12px}.dial{width:50px;height:50px}.dial i{width:34px;height:34px}.clues{max-width:none;padding:9px 12px 11px}.clues ul,[dir=rtl] .clues ul{font-size:15.5px;line-height:1.5;gap:4px;margin-top:4px}
 .elev{margin:12px auto;padding:12px 16px 14px}.fd{height:42px;margin-bottom:12px}.ebs{gap:12px}.sp{margin-top:12px}
 .note{padding:9px 14px}
@@ -382,7 +384,7 @@ body:has(.first) main{padding-top:0}
 }
 @media (max-width:600px) and (max-height:720px){
 .srw{display:none}.safe{padding:6px}.clues{transform:none;padding:8px 10px 10px}
-.mroom{padding:9px 12px 16px}.clks{gap:3px 10px}.clks svg{width:min(100%,74px)}
+.mroom{padding:9px 12px 16px;gap:7px 12px}.offs{gap:4px 6px}.offs b{padding:1px 7px}.clks{gap:3px 10px}.clks svg{width:min(100%,74px)}
 }
 @media (max-width:380px){[dir=rtl] .clues ul{font-size:14.5px}.kc i{margin-inline:1px 4px}}
 /* small phones, or when the browser's own bars take a lot of room */
@@ -397,6 +399,13 @@ body:has(.first) main{padding-top:0}
 .first .hall{height:196px}.first .plate.lg{margin:8px 0 -68px;padding:6px 12px}.first .plate.lg .logo{width:152px}.first{gap:9px}.first .lead{font-size:15.5px}.first .nrow{flex-direction:row}.first .nrow input{flex:1 1 0;width:auto}.first .nrow .btn{width:auto}
 }
 @media (max-width:600px) and (min-height:500px){#play{position:sticky;bottom:0;z-index:3}}
+/* short phones: clocks in one row and the order note as a strip, so everything stays above the number pad */
+@media (max-width:640px) and (max-height:690px) and (orientation:portrait){
+.mroom{padding:7px 8px 16px;gap:6px}.clks{flex:1 0 100%;grid-template-columns:repeat(4,1fr);gap:4px}.clks svg{width:min(100%,68px)}.clks figure{gap:0}.clks figcaption{font-size:13px;line-height:1.35}
+.offs{font-size:13px;gap:4px 5px}.offs b{padding:0 6px;white-space:nowrap}
+.calln{flex:1 0 100%;transform:none;padding:4px 6px 5px;text-align:center;font-size:13px;line-height:1.3}.calln>b{display:none}.calln ol{display:flex;justify-content:space-around;gap:4px;margin:0;font-size:14px}.calln li{gap:4px}.calln i{width:18px;height:18px;font-size:13px}
+html[dir] .rm3 .story{font-size:15px;line-height:1.5}}
+@media (max-width:340px) and (max-height:690px){html[dir] .rm3 .rhead h1{font-size:19px}html[dir] .rm3 .story{font-size:14px}.clks svg{width:min(100%,56px)}.calln ol{font-size:12px;gap:2px}.calln li{gap:3px}.calln i{width:15px;height:15px;font-size:11px}}
 </style>
 
 <main id="app"></main>
@@ -422,8 +431,9 @@ r0:'The reception door has a number lock. The receptionist left a note stuck on 
 h0:"Each letter sits on one of the lock's buttons, like an old phone. Type the button for each letter.",
 r1:'Work out what each pill on the prescription is worth, then find the code.',
 h1:'Solve the lines from top to bottom. Careful: × is done before +.',
-r2:'The power cut stopped the clocks. Type the hour on each clock, in the order on the note.',
-h2:'The short hand shows the hour. The first number is {c}: {d}.',
+r2:'The power cut stopped the clocks. Correct the two wrong ones, then type the hours in the order on the note.',
+slow:(c,n)=>`${c}: ${n} hour${n>1?'s':''} slow`,fast:(c,n)=>`${c}: ${n} hour${n>1?'s':''} fast`,
+h2:'The short hand shows the hour. If a clock is slow, add the hours. If it is fast, subtract them. The first number is {c}: {d}.',
 cities:['Erbil','London','Dubai','Tokyo'],callN:'Call in this order',
 r3:'The lab is pitch dark. Drag your finger across the wall to light it up and find the code.',
 h3:'Only numbers with dots under them count. 1 dot is the first digit, 2 dots the second, and so on.',
@@ -450,8 +460,9 @@ r0:'دەرگای پێشوازی قفڵێکی ژمارەیی پێوەیە. پێش
 h0:'هەر پیتێک لەسەر یەکێک لە دوگمەکانی قفڵەکەیە، وەک تەلەفۆنی کۆن. ژمارەی دوگمەی هەر پیتێک بنووسە.',
 r1:'بزانە هەر حەبێکی ناو ڕەچەتەکە بەرامبەر چەندە، بۆ ئەوەی کۆدەکە بدۆزیتەوە.',
 h1:'دێڕەکان لە سەرەوە بۆ خوارەوە چارەسەر بکە. ئاگاداربە: لێکدان (×) پێش کۆکردنەوە (+) دەکرێت.',
-r2:'بە بڕانی کارەبا کاتژمێرەکان وەستان. کاتژمێری هەر شارێک بەو ڕیزە بنووسە کە لەسەر تێبینییەکەیە.',
-h2:'میلە کورتەکە کاتژمێرەکە پیشان دەدات. ژمارەی یەکەم {c}: {d}.',
+r2:'کاتژمێرەکان وەستان. دوو کاتژمێرە هەڵەکە ڕاست بکەرەوە، پاشان کاتەکان بە ڕیزی تێبینییەکە بنووسە.',
+slow:(c,n)=>`${c}: ${n} سەعات لە دوایە`,fast:(c,n)=>`${c}: ${n} سەعات لە پێشە`,
+h2:'میلە کورتەکە سەعاتەکە پیشان دەدات. ئەگەر لە دوا بێت، سەعاتەکانی بۆ زیاد بکە. ئەگەر لە پێش بێت، لێی کەم بکەرەوە. ژمارەی یەکەم {c}: {d}.',
 cities:['هەولێر','لەندەن','دوبەی','تۆکیۆ'],callN:'بەم ڕیزە پەیوەندی بکە',
 r3:'تاقیگەکە زۆر تاریکە. پەنجەت بەسەر دیوارەکەدا ڕابکێشە بۆ ئەوەی کۆدەکە بدۆزیتەوە.',
 h3:'تەنها ئەو ژمارانە حیساب دەکرێن کە خاڵیان لەژێرە. یەک خاڵ ژمارەی یەکەمە، دوو خاڵ ژمارەی دووەم، هتد.',
@@ -517,7 +528,10 @@ const gen=(seed)=>{const r=rng(seed),int=(a,b)=>a+Math.floor(r()*(b-a+1)),shuf=(
   if(call.join('')==='0123')call.reverse();
   const sim=[];while(sim.length<7){const n=int(1,6);if(n!==sim[sim.length-1])sim.push(n)}
   const keys=[0,0,0,0,0].map(()=>int(1,9)),order=shuf([0,1,2,3,4]),clues=mkClues(order,shuf);
-  return{W,R,B,Y,clk,call,lab,dec,slots,sim,keys,order,clues,ans:[wc,String(Y+B*R),call.map(i=>clk[i]).join(''),lab.join(''),sim.join(''),order.map(i=>keys[i]).join('')]}};
+  /* two clocks were wrong before the power cut: clk is the true hour (the answer), face is what the clock shows */
+  const sn=int(1,2),fn=int(1,2),si=shuf([0,1,2,3]).find(i=>clk[i]>sn),fi=shuf([0,1,2,3]).find(i=>i!==si);
+  const face=clk.map((h,i)=>i===si?h-sn:i===fi?h+fn:h),off=shuf([['slow',si,sn],['fast',fi,fn]]);
+  return{W,R,B,Y,face,off,clk,call,lab,dec,slots,sim,keys,order,clues,ans:[wc,String(Y+B*R),call.map(i=>clk[i]).join(''),lab.join(''),sim.join(''),order.map(i=>keys[i]).join('')]}};
 let G=null;const g=()=>G||(G=gen(S.seed));
 
 /* sound */
@@ -654,7 +668,7 @@ const SC=[
   <div class="eq">${PL.b}${op('×')}${PL.y}${op('+')}${PL.r}${op('=')}<b>${G.B*G.Y+G.R}</b></div>
   <div class="eq q">${PL.y}${op('+')}${PL.b}${op('×')}${PL.r}${op('=')}<b>?</b></div>
   <svg class="sg" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 20c10-14 16-14 14 0s10-16 18-6 6 10 14-2 10 8 20-4 12 6 22 0 10-4 20-2" fill="none" stroke="#2b4a8a" stroke-width="2"/></svg></div></div>`,
- (G)=>`<div class="mroom"><div class="clks">${G.clk.map((h,k)=>`<figure><svg viewBox="0 0 100 100" role="img" aria-label="${t('cities')[k]} ${h}:00"><circle cx="50" cy="50" r="47" fill="#fbfdfe" stroke="#1f2c50" stroke-width="5"/>${Array.from({length:12},(_,j)=>`<path d="M50 8v${j%3?5:0}" stroke="#4d5c85" stroke-width="2.5" transform="rotate(${j*30} 50 50)"/>`).join('')}<g text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="15" fill="#1c2f5c"><text x="50" y="20">12</text><text x="86" y="55">3</text><text x="50" y="91">6</text><text x="14" y="55">9</text></g><path d="M50 50V25" stroke="#4d5c85" stroke-width="3" stroke-linecap="round"/><path d="M50 50V28" stroke="#d62828" stroke-width="7" stroke-linecap="round" transform="rotate(${h*30} 50 50)"/><circle cx="50" cy="50" r="5" fill="#1c2f5c"/></svg><figcaption>${t('cities')[k]}</figcaption></figure>`).join('')}</div><div class="calln"><b>${t('callN')}</b><ol>${G.call.map((i,k)=>`<li><i>${k+1}</i>${t('cities')[i]}</li>`).join('')}</ol></div></div>`,
+ (G)=>`<div class="mroom"><div class="clks">${G.face.map((h,k)=>`<figure><svg viewBox="0 0 100 100" role="img" aria-label="${t('cities')[k]} ${h}:00"><circle cx="50" cy="50" r="47" fill="#fbfdfe" stroke="#1f2c50" stroke-width="5"/>${Array.from({length:12},(_,j)=>`<path d="M50 8v${j%3?5:0}" stroke="#4d5c85" stroke-width="2.5" transform="rotate(${j*30} 50 50)"/>`).join('')}<g text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="15" fill="#1c2f5c"><text x="50" y="20">12</text><text x="86" y="55">3</text><text x="50" y="91">6</text><text x="14" y="55">9</text></g><path d="M50 50V25" stroke="#4d5c85" stroke-width="3" stroke-linecap="round"/><path d="M50 50V28" stroke="#d62828" stroke-width="7" stroke-linecap="round" transform="rotate(${h*30} 50 50)"/><circle cx="50" cy="50" r="5" fill="#1c2f5c"/></svg><figcaption>${t('cities')[k]}</figcaption></figure>`).join('')}</div><div class="calln"><b>${t('callN')}</b><ol>${G.call.map((i,k)=>`<li><i>${k+1}</i>${t('cities')[i]}</li>`).join('')}</ol></div><p class="offs">${G.off.map(([k,i,n])=>`<b>${t(k)(t('cities')[i],n)}</b>`).join('')}</p></div>`,
  (G)=>{const sl=[[46,64],[120,56],[196,70],[270,50],[350,62],[64,170],[196,176],[318,168]];
   const stk=(p,d,n)=>`<g transform="translate(${p[0]} ${p[1]})"><rect x="-17" y="-24" width="34" height="${n?46:40}" rx="3" fill="#fffdf4" stroke="#b9b29f"/><text y="6" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="28" fill="#1c2f5c">${d}</text>${Array.from({length:n},(_,k)=>`<circle cx="${(k-(n-1)/2)*7}" cy="15" r="2.6" fill="#e5383b"/>`).join('')}</g>`;
   const st=G.lab.map((d,k)=>stk(sl[G.slots[k]],d,k+1)).join('')+G.dec.map((d,k)=>stk(sl[G.slots[4+k]],d,0)).join('');
